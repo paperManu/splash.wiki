@@ -12,15 +12,9 @@ Table of Contents
 
 [Configuration](./Configuration)
 
-[Objects description](./Objects)
-
 [User interface](./Gui)
 
-[Geometrical calibration](./Geometry_calibration)
-
-[Color calibration](./Color_calibration)
-
-[Blending](./Blending)
+[Calibration](./Calibration)
 
 [Blender export](./Blender_export)
 
