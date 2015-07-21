@@ -7,15 +7,17 @@ The way calibration works in Splash is to reproduce as closely as possible the p
 
 Once the configuration file is set and each videoprojector has an output, do the following on the screen which has the GUI :
 
-- Press 'tab' to make the GUI appear,
+- Press Ctrl + Tab to make the GUI appear,
 - open the camera views, in the Views panel of the GUI,
 - while hovering the View panelpress space to navigate through all the cameras, until you find the one you want to calibrage,
-- press 'W' to switch the view to wireframe,
+- press Ctrl + 'W' to switch the view to wireframe,
 - left click on a vertex to select it,
-- shift + left click to specify the position where this vertex should be projected. You can move this projection with the arrow keys,
-- to delete an erroneous point, ctrl + left click on it,
+- Shift + left click to specify the position where this vertex should be projected. You can move this projection with the arrow keys,
+- to delete an erroneous point, Ctrl + left click on it,
 - continue until you have seven pairs of point - projection. You can orientate the view with the mouse (right click + drag) and zoom in / out with the wheel,
 - press 'C' to ask for calibration.
+
+![Geometrical calibration](./images/geometrical_calibration_overview.jpeg)
 
 At this point, you should have a first calibration. Pressing 'C' multiple times can help getting a better one, as is adding more pairs of point - projection. You can go back to previous calibration by pressing 'R'.
 
@@ -28,7 +30,7 @@ Color calibration is done by capturing (automatically) a bunch of photographs of
 
 - Connect a PTP-compatible camera to the computer. The list of compatible cameras can be found [there](http://gphoto.org/proj/libgphoto2/support.php).
 - Set the camera in manual mode, chose sensitivity (the lower the better regarding noise) and the aperture (between 1/5.6 and 1/8 to reduce vignetting).
-- Open the GUI by pressing 'tab'.
+- Open the GUI by pressing Ctrl + Tab.
 - Go to the Control panel, find the "colorCalibrator" object in the list.
 - Set the various options, default values are a good start:
     - colorSamples is the number of samples taken for each channel of each projector,
@@ -39,10 +41,10 @@ Color calibration is done by capturing (automatically) a bunch of photographs of
         - 2: select the color balance which would give the highest global luminance,
     - imagePerHDR sets the number of shots to create the HDR images on which color values will be measured,
     - hdrStep sets the stops between two shots to create an HDR image.
-- Press 'O' or click on "Calibrate camera response" in the Base commands panel, to calibrate the camera color response,
-- Press 'P' or click on "Calibrate displays / projectors" to launch the projector calibration.
+- Press Ctrl + 'O' or click on "Calibrate camera response" in the Base commands panel, to calibrate the camera color response,
+- Press Ctrl + 'P' or click on "Calibrate displays / projectors" to launch the projector calibration.
 
-Once done, calibration is automatically activated. It can be turned off by pressing 'L' or by clicking on "Activate correction". If the process went well, the luminance and color balance of the projectors should match more closely. If not, there are a few things to play with:
+Once done, calibration is automatically activated. It can be turned off by pressing Ctrl + 'L' or by clicking on "Activate correction". If the process went well, the luminance and color balance of the projectors should match more closely. If not, there are a few things to play with:
 
 - Projector detection could have gone wrong. Check in the logs (in the console) that the detected positions make sense. If not, increase or decrease the detectionThresholdFactor and retry.
 - The dynamic range of the projectors could be too wide. If so you would notice in the logs that there seem to be a maximum clamping value in the HDR measurements. If so, increase the imagePerHDR value.
@@ -56,8 +58,8 @@ Blending
 
 There are two algorithms implemented for blending computation: the first one is based on a blending map, a texture mapped using the UV coordinates of the mesh and storing the number and influence of all the videoprojectors; the second one uses vertex attributes to store this data. The selection is automatically done based on the available OpenGL context version as the latter method is considered to be more precise and advanced than the former. A context version of at least 4.3 activates the vertex blending.
 
-To activate the blending, and as long as calibration is done correctly, one only has to press ctrl + B. If vertex blending is available, pressing ctrl + alt + B will recalculate the blending at each frame (meaning that it can handle moving objects!).
+To activate the blending, and as long as calibration is done correctly, one only has to press Ctrl + 'B'. If vertex blending is available, pressing Ctrl + Alt + 'B' will recalculate the blending at each frame (meaning that it can handle moving objects!).
 
 Blending through a blending map is known to have some issues in specific cases which were not solved yet, but seem to be mostly related to the mesh. In particular, try replacing the mesh with a more / less refined one to check if it solves the issue. Note that the blending map is not saved but computed each time a file is loaded (if set so in the configuration file).
 
-Vertex blending also has some issues, most of which can be handled by tweaking the blending parameters of the cameras: blendWidth and blendPrecision. To find the best values, activate blending with ctrl + alt + B, tune the parameters, and check the result.
+Vertex blending also has some issues, most of which can be handled by tweaking the blending parameters of the cameras: blendWidth and blendPrecision. To find the best values, activate blending with Ctrl + Alt + 'B', tune the parameters, and check the result.
