@@ -1,7 +1,6 @@
 Splash
 ======
-
-![Splash](https://github.com/paperManu/splash/blob/master/data/icon.png)
+<img src="https://github.com/paperManu/splash/blob/master/data/icon.png" width="320"/>
 
 Table of Contents
 -----------------
