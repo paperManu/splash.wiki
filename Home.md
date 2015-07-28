@@ -9,6 +9,8 @@ Table of Contents
 
 [Installation](./Installation)
 
+[Walkthrough](./Walkthrough)
+
 [Software architecture](./Architecture)
 
 [Configuration](./Configuration)
@@ -23,6 +25,8 @@ Table of Contents
 <a name="introduction"></a>
 Introduction
 ------------
+
+**TL;DR**: go to [Installation](./Installation) to setup Splash, and then to [Walkthrough](./Walkthrough) to have an overview of how to use it.
 
 ### About
 Splash is a free (as in GPL) modular mapping software. Provided that the user creates a 3D model with UV mapping of the projection surface, Splash will take care of calibrating the videoprojectors (intrinsic and extrinsic parameters, blending and color), and feed them with the input video sources. Splash can handle multiple inputs, mapped on multiple 3D models, and has been tested with up to eight outputs on two graphic cards. It currently runs on a single computer but support for multiple computers mapping together is planned.
