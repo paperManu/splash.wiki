@@ -2,6 +2,8 @@
 
 [Installation](./Installation)
 
+[Walkthrough](./Walkthrough)
+
 [Software architecture](./Architecture)
 
 [Configuration](./Configuration)
