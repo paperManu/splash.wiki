@@ -19,9 +19,9 @@ This example will show how to project onto a known object for which we have a 3D
 ### Create a 3D model of the object, as well as the draft scene
 To keep things simple, the projection surface will be a simple box, or a cube in our case. This makes the creation of the 3D model easy, which is good as it is a bit out of the scope of Splash. Indeed, Splash is dedicated to handling the videoprojectors, not creating the 3D model. So creating the model from the dimensions of the real object is an option, [photogrammetry](https://en.wikipedia.org/wiki/Photogrammetry) is another.
 
-So, assuming you know how to use Blender, at this point we have a real object and its virtual counterpart, which looks quite similar geometry-wise:
+So, assuming you know how to use Blender, at this point we have a real object and its virtual counterpart, which looks quite similar geometry-wise. I took the chance not to measure the plaster cube, which proved sufficient if not perfect in the following steps.
 
-![Real object]() ![Virtual object]()
+![Real object](./images/realObject.jpg) ![Virtual object](./images/virtualObject.jpg)
 
 A useful note is that projector calibration needs the user to set at least seven points for each projectors, which means that each projector must see at least seven vertices. So add some vertices (i.e. using subdivision) if your model is a simple cube.
 
@@ -53,7 +53,7 @@ Now press Ctrl + W: this switches the view to wireframe. Now we will set seven c
 
 Once you have set seven vertices, you can ask for Splash to calibrate the camera / videoprojector: press C while hovering the 3D view. You should now see projected onto the real object the wireframe of its virtual counterpart:
 
-![Wireframe projection]()
+![Wireframe projection](./images/realObjectWireframe.jpg)
 
 Switch back to textured view with Ctrl + T, and save the result with Ctrl + S. The calibration is done, and we can now set a video to play onto the box!
 
@@ -67,7 +67,9 @@ The final step is to replace the static texture used previously with a film. As 
 - modify the path to the file to read, to point to an existing video file,
 - save and reload the configuration file in Splash.
 
-And that's it, you should now see the video playing onto the object, according to the UV coordinates created in Blender.
+And that's it, you should now see the video playing onto the object, according to the UV coordinates created in Blender. Here I set the same coordinates for all faces of the cube, so that the same video is mapped on each one of them.
+
+![Video on the sides!](./images/realObjectWithVideo.jpg)
 
 There is a lot more to it, as with this method you can calibrate multiple projectors (virtually unlimited), projecting onto multiple objects. The blending between the projectors is computed automatically by pressing Ctrl + B once the calibration of all the projectors is done. It is also possible to feed Splash with a mesh modified in real-time in Blender, using the Splash panel in the 3D View tool shelf.
 
