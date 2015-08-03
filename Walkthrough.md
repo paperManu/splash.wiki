@@ -126,12 +126,11 @@ Two windows will appear, one borderless (and fullscreen if set correctly) and an
 ### Update the poylgons and their texture coordinates from Blender
 Here is the decisive moment. Back in Blender, select the cube and enter Edit mode (press Tab). From there, any modification to the mesh will show up immediately in Splash. The idea here is to place the polygons so that they match the geometry of the objects projected onto, like this:
 
-![Blender polygons](./images/tutorial_shapes/blender_polys.png)
 ![The polygons](./images/tutorial_shapes/target_with_polys.jpg)
 
 Once the polygons are in place, we have to create the texture coordinates, the easy way being by selecting all the vertices, pressing 'U' and chosing "Unwrap". The result will show up immediately in Splash, and can be tuned to better match the input video. 
 
-![Target mapped!](./images/tutorial_shapes/target_with_mapping.jpg)
+![Blender polygons](./images/tutorial_shapes/blender_polys.png)
 
 With a very simple video of concentric light circle, you can obtain something like this:
 
