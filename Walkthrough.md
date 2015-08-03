@@ -86,6 +86,8 @@ This example shows an alternative use of Splash, sideways from its original targ
 - use Blender to create and update polygons in Splash in real-time,
 - adapt the UV mapping of these polygons to match the selected video.
 
+![The target](./images/tutorial_shapes/target.jpg) 
+
 ### Create and export a configuration file from Blender
 Let's say that placing the video-projector is up to the user, and start with the export from Blender. Our goal here is to create a very simple scene which will roughly match the real installation. Once Blender is started, you can delete the light from the default startup scene. Place the camera along the Y axis and make of look toward this same axis. You should get a scene looking like this, from a top-down view:
 
@@ -124,7 +126,8 @@ Two windows will appear, one borderless (and fullscreen if set correctly) and an
 ### Update the poylgons and their texture coordinates from Blender
 Here is the decisive moment. Back in Blender, select the cube and enter Edit mode (press Tab). From there, any modification to the mesh will show up immediately in Splash. The idea here is to place the polygons so that they match the geometry of the objects projected onto, like this:
 
-![The target](./images/tutorial_shapes/target.jpg) ![The polygons](./images/tutorial_shapes/target_with_polys.jpg)
+![Blender polygons](./images/tutorial_shapes/blender_polys.png)
+![The polygons](./images/tutorial_shapes/target_with_polys.jpg)
 
 Once the polygons are in place, we have to create the texture coordinates, the easy way being by selecting all the vertices, pressing 'U' and chosing "Unwrap". The result will show up immediately in Splash, and can be tuned to better match the input video. 
 
