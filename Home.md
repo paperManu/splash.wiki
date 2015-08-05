@@ -2,26 +2,6 @@ Splash
 ======
 <img src="https://github.com/paperManu/splash/blob/master/data/icon.png" width="320"/>
 
-Table of Contents
------------------
-
-[Introduction](#introduction)
-
-[Installation](./Installation)
-
-[Walkthrough](./Walkthrough)
-
-[Software architecture](./Architecture)
-
-[Configuration](./Configuration)
-
-[User interface](./Gui)
-
-[Calibration](./Calibration)
-
-[Blender export](./Blender_export)
-
-
 <a name="introduction"></a>
 Introduction
 ------------
