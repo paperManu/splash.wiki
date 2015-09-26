@@ -64,18 +64,20 @@ You can now try launching Splash:
 
 OSX installation is still a work in progress and has not been extensively tested (far from it!). Also, our current tests have shown that it is far easier to install on OSX version 10.9 or newer, as they switched from libstdc++ (GCC standard library) to libc++ (Clang standard library) as default which seems to solve tedious linking issues.
 
-So, let's start with the installation of the dependencies. Firstly download and install [MacPorts](https://www.macports.org/install.php), after having installed Xcode Developer Tools and XCode Command Line Developer Tools (from the [Apple Developer website](https://developer.apple.com/downloads)).
+So, let's start with the installation of the dependencies. Firstly download and install [MacPorts](https://www.macports.org/install.php) or [Homebrew](https://brew.sh), after having installed Xcode Developer Tools and XCode Command Line Developer Tools (from the [Apple Developer website](https://developer.apple.com/downloads)).
+
+The following steps will be using the port command from MacPorts, you may replace it with the brew equivalent if you are more of a Homebrew user. Note that compiling with the Homebrew versions of the libraries has not been tested, so please report issues (and ideally solutions as I do not have a Mac with Homebrew...).
 
 You can now install the command line tools we will need to download and compile the sources:
 
     sudo port install automake autoconf libtool cmake git pkgconfig
 
-Grab and install OpenImageIO, the only library needed by Splash which is not packaged in MacPorts:
+Grab and install OpenImageIO, the only library needed by Splash which is not packaged in MacPorts or Homebrew:
 
     sudo port install tiff openexr libpng boost
     git clone https://github.com/OpenImageIO/oiio
     cd oiio
-    git checkout Release-1.3.14
+    git checkout Release-1.5.18
     mkdir build && cd build
     cmake ..
     make && sudo make install
@@ -110,6 +112,12 @@ You should now be able to launch Splash:
 
 It is also possible to create an app bundle automatically, the resulting bundle will be placed in the 'osx' subdirectory:
 
+    git clone https://github.com/auriamg/macdylibbundler
+    cd dylibbundler
+    make && sudo make install
+    cd ..
+    git clone https://github.com/paperManu/splash
+    cd splash
     ./build_osx.sh
 
 Remember that it is a very early port to OSX. Please report any issue you encounter!
