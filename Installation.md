@@ -41,6 +41,7 @@ The packaged version needs to be updated, so it is best to compile it by hand. N
     sudo apt-get install build-essential git-core subversion cmake automake libtool clang libxrandr-dev libxi-dev libboost-dev
     sudo apt-get install libglm-dev libglew-dev libopenimageio-dev libjsoncpp-dev libgsl0-dev libzmq3-dev libsnappy-dev libgphoto2-dev
     sudo apt-get install python3-dev libglfw3-dev
+    sudo apt-get install libavformat-dev libavcodec-dev libavutil-dev libswscale-dev
 
     git clone git://github.com/nicobou/shmdata
     cd shmdata
@@ -97,6 +98,7 @@ Install all the other dependencies:
     sudo port install jsoncpp snappy
     sudo port install gsl zmq cppzmq
     sudo port install glfw glm glew
+    sudo port install ffmpeg
 
 And then grab and install Splash:
 
