@@ -38,17 +38,10 @@ And you are done with dependencies. If your distribution is not compatible with 
 
 The packaged version needs to be updated, so it is best to compile it by hand. Note that although what follows compiles the develop branch, it is more likely to contain bugs alongside new features / optimizations so if you experience crash you can try with the master branch.
 
-    sudo apt-get install build-essential git-core subversion cmake automake libtool clang libxrandr-dev libxi-dev libboost-dev
-    sudo apt-get install libglm-dev libglew-dev libopenimageio-dev libjsoncpp-dev libgsl0-dev libzmq3-dev libsnappy-dev libgphoto2-dev
-    sudo apt-get install python3-dev libglfw3-dev
+    sudo apt-get install build-essential git-core subversion cmake automake libtool clang libxrandr-dev libxi-dev libboost-system-dev
+    sudo apt-get install libglm-dev libglew-dev libopenimageio-dev libshmdata-1.0-dev libjsoncpp-dev libgsl0-dev libzmq3-dev libsnappy-dev libgphoto2-dev
+    sudo apt-get install libglfw3-dev libxinerama-dev libxcursor-dev
     sudo apt-get install libavformat-dev libavcodec-dev libavutil-dev libswscale-dev
-
-    git clone git://github.com/nicobou/shmdata
-    cd shmdata
-    ./autogen.sh && ./configure --prefix=/usr
-    make && sudo make install
-    sudo ldconfig
-    cd ..
 
     git clone git://github.com/paperManu/splash
     cd splash
@@ -62,6 +55,8 @@ You can now try launching Splash:
     splash --help
 
 #### Mac OSX
+
+Before anything, note that you can grab the latest release version of Splash for OSX right [here](https://github.com/paperManu/splash/releases), as an application bundle.
 
 OSX installation is still a work in progress and has not been extensively tested (far from it!). Also, our current tests have shown that it is far easier to install on OSX version 10.9 or newer, as they switched from libstdc++ (GCC standard library) to libc++ (Clang standard library) as default which seems to solve tedious linking issues.
 
