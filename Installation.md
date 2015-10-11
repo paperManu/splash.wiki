@@ -52,6 +52,7 @@ The packaged version needs to be updated, so it is best to compile it by hand. N
     git submodule update --init
     ./autogen.sh && ./configure
     make && sudo make install
+    sudo ldconfig
 
 You can now try launching Splash:
 
