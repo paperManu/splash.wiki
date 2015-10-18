@@ -29,25 +29,22 @@ Splash has currently only been compiled and tested on Ubuntu (version 14.04 and 
 
 Here are some step by step commands to add these repositories on Ubuntu 14.04:
 
-    sudo apt-add-repository ppa:irie/blender
-    sudo apt-add-repository ppa:sat-metalab/metalab
     sudo apt-add-repository ppa:andrewrk/rucksack
+    sudo apt-add-repository ppa:thomas-schiex/blender
+
+    sudo sh -c 'echo "deb http://ppa.launchpad.net/sat-metalab/metalab/ubuntu trusty main" > /etc/apt/sources.list.d/sat-metalab-metalab-trusty.list'
+    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 27D9A33279DF04BB
+
     sudo apt-get update
 
 And you are done with dependencies. If your distribution is not compatible with packages from Ubuntu, I'm afraid you will have to compile any missing library by hand for the time being...
 
 The packaged version needs to be updated, so it is best to compile it by hand. Note that although what follows compiles the develop branch, it is more likely to contain bugs alongside new features / optimizations so if you experience crash you can try with the master branch.
 
-    sudo apt-get install build-essential git-core subversion cmake automake libtool clang libxrandr-dev libxi-dev libboost-dev
-    sudo apt-get install libglm-dev libglew-dev libopenimageio-dev libjsoncpp-dev libgsl0-dev libzmq3-dev libsnappy-dev libgphoto2-dev
-    sudo apt-get install python3-dev libglfw3-dev
-
-    git clone git://github.com/nicobou/shmdata
-    cd shmdata
-    ./autogen.sh && ./configure --prefix=/usr
-    make && sudo make install
-    sudo ldconfig
-    cd ..
+    sudo apt-get install build-essential git-core subversion cmake automake libtool clang libxrandr-dev libxi-dev libboost-system-dev
+    sudo apt-get install libglm-dev libglew-dev libopenimageio-dev libshmdata-1.0-dev libjsoncpp-dev libgsl0-dev libzmq3-dev libsnappy-dev libgphoto2-dev
+    sudo apt-get install libglfw3-dev libxinerama-dev libxcursor-dev
+    sudo apt-get install libavformat-dev libavcodec-dev libavutil-dev libswscale-dev portaudio19-dev libltc-dev
 
     git clone git://github.com/paperManu/splash
     cd splash
@@ -55,12 +52,15 @@ The packaged version needs to be updated, so it is best to compile it by hand. N
     git submodule update --init
     ./autogen.sh && ./configure
     make && sudo make install
+    sudo ldconfig
 
 You can now try launching Splash:
 
     splash --help
 
 #### Mac OSX
+
+Before anything, note that you can grab the latest release version of Splash for OSX right [here](https://github.com/paperManu/splash/releases), as an application bundle.
 
 OSX installation is still a work in progress and has not been extensively tested (far from it!). Also, our current tests have shown that it is far easier to install on OSX version 10.9 or newer, as they switched from libstdc++ (GCC standard library) to libc++ (Clang standard library) as default which seems to solve tedious linking issues.
 
@@ -83,7 +83,7 @@ Grab and install OpenImageIO, the only library needed by Splash which is not pac
     make && sudo make install
     cd ..
 
-We then install Shmdata, which depends on GStreamer:
+We then install Shmdata, which depends on GStreamer. Note that Shmdata is only needed if you want Splash to communicate with other Shmdata-compatible softwares. If you want to read video files or feed Splash through Syphon, you can skip this step.
 
     sudo port install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev python3-dev
     git clone https://github.com/nicobou/shmdata
@@ -97,6 +97,7 @@ Install all the other dependencies:
     sudo port install jsoncpp snappy
     sudo port install gsl zmq cppzmq
     sudo port install glfw glm glew
+    sudo port install ffmpeg
 
 And then grab and install Splash:
 
