@@ -7,6 +7,7 @@ As said earlier, Splash was made very modular to handle situations outside the s
 - *images*: image source, be it static or a video
 - *mesh*: a mesh (and its UV mapping) corresponding to the projection surface, described as vertices and uv coordinates.
 - *object*: utility class to specify which image will be mapped on which mesh.
+- *queue*: allows for creating a timed playlist of video sources.
 
 The other, less useful (but who knows) objects, are usually created automatically when needed. It is still possible to create them by hand if you have some very specific needs (or if you are a control freak):
 
