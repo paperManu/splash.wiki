@@ -11,7 +11,20 @@ The addon adds a panel in the Tool shelf called "Splash", where you can activate
 
 ![Blender realtime videomapping toolbox](./images/blender_video_mapping.jpeg)
 
-It also adds a subpanel in the Object section of the Properties view, named "Splash parameters". This subpanel is visible for meshes and cameras, and allows for chosing export parameters. The scene can then be exported through File > Export > Export to Splash.
+More importantly, it adds a new type of trees accessible through the "Node Editor" view. There, one can create from scratch a new configuration by linking nodes which hold the same parameters as their Splash counterparts. To add a new tree, select the "Splash tree" tree type in the menu bar, and click on "New".
 
-![Blender mesh export](./images/blender_export_object.jpeg)
-![Blender camera export](./images/blender_export_camera.jpeg)
+![Blender node view](./images/blender_node_view.png)
+
+To add a node, press Shift + A or use the tool shelf. Only the most useful objects are available in this addon. Basically, it is meant to give access to any kind of configuration, but not to some alternative uses of Splash. The following nodes are available (see the Software architecture pages for reference):
+- World
+- Scene
+- Window
+- Camera
+- Object
+- Mesh
+- Image, which also gives access to Syphon textures
+- Gui, which is a special Window dedicated to displaying the user interface
+
+Once the configuration is complete, the exportation is done through the "Export tree" button of the World node. Note that there can be multiple Word nodes, allowing for multiple configurations to be held in a single tree. If a Blender mesh has been selected through a Mesh node, it will be exported as an OBJ file. And if a Blender camera has been selected through a Camera node, its parameters (intrinsics and extrinsics) will be used during the export.
+
+![Simplest configuration](./images/blender_node_example.png)
