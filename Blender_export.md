@@ -23,8 +23,10 @@ To add a node, press Shift + A or use the tool shelf. Only the most useful objec
 - Object
 - Mesh
 - Image, which also gives access to Syphon textures
-- Gui, which is a special Window dedicated to displaying the user interface
+- Gui, which is a special Window dedicated to displaying the user interface. It has to be the first node linked to the first Scene of the configuration.
 
-Once the configuration is complete, the exportation is done through the "Export tree" button of the World node. Note that there can be multiple Word nodes, allowing for multiple configurations to be held in a single tree. If a Blender mesh has been selected through a Mesh node, it will be exported as an OBJ file. And if a Blender camera has been selected through a Camera node, its parameters (intrinsics and extrinsics) will be used during the export.
+Any configuration has to have one World node, at least one Scene, one Window and one Camera. It also needs one Object, Image and Mesh to have something to project. The simplest (useful) configuration then looks like this:
 
 ![Simplest configuration](./images/blender_node_example.png)
+
+Once the configuration is complete, the exportation is done through the "Export tree" button of the World node. Note that there can be multiple Word nodes, allowing for multiple configurations to be held in a single tree. If a Blender mesh has been selected through a Mesh node, it will be exported as an OBJ file. And if a Blender camera has been selected through a Camera node, its parameters (intrinsics and extrinsics) will be used during the export.
