@@ -27,7 +27,7 @@ This program is free software; you can redistribute it and/or modify it under th
 * Emmanuel Durand ([Github](https://github.com/paperManu))([Website](https://emmanueldurand.net))
 
 ### Community
-Don't hesitate to report any issues with the [Github issue tracker](https://github.com/paperManu/splash/issues), and share your thoughts and success on IRC, channel ##splash on Freenode!
+Don't hesitate to report any issues with the [Github issue tracker](https://github.com/paperManu/splash/issues), and share your thoughts and success on IRC, [channel ##splash on Freenode](http://webchat.freenode.net/?randomnick=1&channels=%23%23splash&uio=d4)!
 
 ### Projet URL
 This project can be found either on the [SAT Metalab repository](http://code.sat.qc.ca/redmine/projects/splash) or on [Github](https://github.com/paperManu/splash).

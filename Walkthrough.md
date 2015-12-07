@@ -3,7 +3,7 @@ Walkthrough
 
 This section shows two different ways of using Splash through two examples. The first one concentrate on how Splash was meant to be used, which is also the only approach where blending multiple projectors works. The second one shows an alternative usage involving the Blender addon to map an object in a more user-friendly manner, closer to what exists in softwares like MadMapper.
 
-Both these examples rely on the Blender exporter, so you will need to install [Blender](https://blender.org) as well as the [Splash addon](./Blender_export).
+All these examples rely on the Blender exporter, so you need to install [Blender](https://blender.org) as well as the [Splash addon](./Blender_export).
 
 [Multi-projector-friendly example](#multi_projector_friendly)
 
@@ -19,19 +19,23 @@ This example will show how to project onto a known object for which we have a 3D
 - add some content playing onto the object.
 
 ### Create a 3D model of the object, as well as the draft scene
-To keep things simple, the projection surface will be a simple box, or a cube in our case. This makes the creation of the 3D model easy, which is good as it is a bit out of the scope of Splash. Indeed, Splash is dedicated to handling the videoprojectors, not creating the 3D model. So creating the model from the dimensions of the real object is an option, [photogrammetry](https://en.wikipedia.org/wiki/Photogrammetry) is another.
+To keep things simple, the projection surface will be a simple box, or a cube in our case. This makes the creation of the 3D model easy, which is good as it is a bit out of the scope of Splash. Indeed, Splash is dedicated to handling the video-projectors, not creating the 3D model. So creating the model from the dimensions of the real object is an option, [photogrammetry](https://en.wikipedia.org/wiki/Photogrammetry) is another.
 
-So, assuming you know how to use Blender, at this point we have a real object and its virtual counterpart, which looks quite similar geometry-wise. I took the chance not to measure the plaster cube, which proved sufficient if not perfect in the following steps.
+So, assuming you know how to use Blender, at this point we have a real object and its virtual counterpart, which looks quite similar geometry-wise. I did not measure the plaster cube, which proved sufficient if not perfect in the following steps.
 
 ![Real object](./images/realObject.jpg) ![Virtual object](./images/virtualObject.jpg)
 
 A useful note is that projector calibration needs the user to set at least seven points for each projectors, which means that each projector must see at least seven vertices. So add some vertices (i.e. using subdivision) if your model is a simple cube.
 
-We need some texture coordinates for the projection mapping to happen, you can add them simply by entering Edit mode with the mesh selected (Tab key), press 'U' and select 'Smart UV Project'. Then exit edit mode by pressing Tab again. Also we have to specify an image which will be used by Splash as texture, I suggest using the file 'color_map.png' located in the 'data' folder of the source directory, which is very handy for calibrating. To do so, while the mesh is selected, go to the Object panel in the Property view, scroll down to the Splash parameters and select the file for the Texture parameter.
+We need some texture coordinates for the projection mapping to happen, you can add them simply by entering Edit mode with the mesh selected (Tab key), press 'U' and select 'Smart UV Project'. Then exit edit mode by pressing Tab again. We will now place a virtual camera (which will translate into a projector in the real world) facing the object.
 
-We will now place a virtual camera (which will translate into a projector in the real world) facing the object. You should update the Splash parameters in the Object panel of the Property view, so that the window corresponding to this camera is displayed on the videoprojector. For example if you have two screens on your computer, the second one being the videoprojector, placed next to each other, both with a resolution of 1920x1080, then the window size would be 1920x1080, and the window position would be 1920 on X and 0 on Y. Ideally you would want to deactivate the window decoration so that the windows is fullscreen.
+Lastly, we will create the configuration for Splash. For this example we will consider that there is one screen and one video-projector connected to the computer, the video-projector being the second display with a resolution of 1920x1080. We want to output on the video-projector, but still have a window for the GUI on the first screen. We use the Blender addon to create this configuration, and the Splash node tree we create looks like this:
 
-We are now ready to export our scene through the menu File > Export > Export to Splash. The mesh will be automatically exported as an obj file along the configuration file, with an original name such as 'configuration.json'.
+![Blender node tree configuration](./images/blender_cube_example_nodes.png)
+
+The GUI window is created through a dedicated node, the other window is created through a Window node which is set as fullscreen on the second screen (which has 1 as an index). The Camera holding the video-projector parameters is connected to this Window, and the Object is connected to the Camera. The Mesh node is set to use the data from the Blender object representing a cube, and the Camera is set to use the data from the Blender camera. Lastly, the chosen image for the Image node is the file 'color_map.png' located in the 'data' folder of the Splash sources, as it is very handy for calibrating.
+
+Now we have to click on 'Export tree' from the World node, which will export all the nodes connected to it. Let's name the output file 'configuration.json'. The Blender object's mesh will be automatically exported in the same directory.
 
 
 ### Projector calibration inside Splash
@@ -41,7 +45,7 @@ Now is the time to run Splash with our newly created configuration file. To do s
 splash -o configuration.json
 ```
 
-Two windows will appear. One is the window you set up previously, appearing on the videoprojector and displaying the box, though not calibrated at all. The other window appears blank, but a simple Ctrl + Tab on it will show the GUI, which will be helpful to go forward. You can navigate through the GUI, the important panel being 'Views'. Open it, and select the camera we set up in Blender (which is subtly named 'Camera'). What is displayed in the 3D view is now exactly what is projected through the videoprojector (well, except for the scale).
+Two windows will appear. One is the window you set up previously, appearing on the video-projector and displaying the box, though not calibrated at all. The other window appears blank, but a simple Ctrl + Tab on it will show the GUI, which will be helpful to go forward. You can navigate through the GUI, the important panel being 'Views'. Open it, and select the camera we set up in Blender (which is subtly named 'Camera'). What is displayed in the 3D view is now exactly what is projected through the video-projector (well, except for the scale).
 
 Now press Ctrl + W: this switches the view to wireframe. Now we will set seven calibration points. This goes as follows, everything being done inside the GUI view:
 
@@ -53,7 +57,7 @@ Now press Ctrl + W: this switches the view to wireframe. Now we will set seven c
 - repeat for the next vertex. If you selected the wrong vertex, you can delete the selection by pressing Ctrl and left clicking the vertex,
 - also, you can update a previously set vertex by re-selecting it.
 
-Once you have set seven vertices, you can ask for Splash to calibrate the camera / videoprojector: press C while hovering the 3D view. You should now see projected onto the real object the wireframe of its virtual counterpart:
+Once you have set seven vertices, you can ask for Splash to calibrate the camera / video-projector: press C while hovering the 3D view. You should now see projected onto the real object the wireframe of its virtual counterpart:
 
 ![Wireframe projection](./images/realObjectWireframe.jpg)
 
@@ -80,7 +84,7 @@ There is a lot more to it, as with this method you can calibrate multiple projec
 Shape placement example
 -----------------------
 This example shows an alternative use of Splash, sideways from its original target usage and closer to what can be found in most single projector video-mapping softwares. The idea is to place polygons on a real object directly on the projection, which implies that there is no need to create a precise 3D model of the objets. The downside is that this approach can not handle automatic blending when using multiple projectors. The workflow is as follows:
-- place the videoprojector so that all the target objects are inside its cone of projection,
+- place the video-projector so that all the target objects are inside its cone of projection,
 - export from Blender a configuration file,
 - open the file in Splash,
 - use Blender to create and update polygons in Splash in real-time,
@@ -93,25 +97,18 @@ Let's say that placing the video-projector is up to the user, and start with the
 
 ![Complex scene setup](./images/tutorial_shapes/blender_scene.png)
 
-Considering that the video-projector is connected to the computer, and that both the computer screen and the video-projector have a 1920x1080 resolution, we will set the Splash output. Select the camera, and update the Splash parameters in the corresponding section of the Object panel in the Property view. Then set width and height to 1920 and 1080, and the X and Y positions to 1920 and 0. Also, deactivate the window decoration.
-
-Now comes the specific part. For this example to work, Blender needs to be able to send the mesh of the edited object in real-time to Splash, which in turn will update its display. This is done through the Blender Splash addon, which is able to output one or more meshes through shared memory. The setup is not as complicated as it may seem, as it is mostly a few paths to specify for the exporter to configure everything. First we will make it so Blender outputs the mesh:
+For this example to work, Blender needs to be able to send the mesh of the edited object in real-time to Splash, which in turn will update its display. This is done through the Blender Splash addon, which is able to output one or more meshes through shared memory. The setup is not as complicated as it may seem, as it is mostly a few paths to specify for the exporter to configure everything. First we will make it so Blender outputs the mesh:
 - select the cube in Blender (if you deleted it from an automated behavior like I do sometimes, recreate it),
 - go the the Splash panel in the Tool Shelf of the 3D View,
 - click on "Output selected mesh".
 
-This created a socket file in (by default) /tmp/blenderToSplash_mesh_Cube. We will now set the object parameters so that the Splash configuration file knows about this socket file:
-- select the cube,
-- go to the Splash parameters in the Object panel of the Property view,
-- select "Shmdata" in the Mesh dropdown menu, and enter the previous path in the text box (/tmp/blenderToSplash_mesh_Cube, or another one if you modified the default values),
-- select "Video" in the Texture dropdown menu, and select a video (or an image file) for it to play in Splash.
+Now we need to create the Splash configuration. We consider that the video-projector is the second screen of the computer, and that both the computer screen and the video-projector have a resolution of 1920x1080. Inside the Blender node editor, create a Splash node tree which looks as follows:
 
-The whole configuration should look like this:
+![Splash node tree](./images/blender_example_shape.png)
 
-![Asset setup](./images/tutorial_shapes/blender_asset_setup.png)
+The main difference with the previous example here is that instead of setting the Mesh node to use a Blender object as a source for its data, with set its 'Type' parameter to 'Shared memory' and, through the 'Select file path' button, go find the shared memory socket which should be in '/tmp/blenderToSplash_mesh_Cube'.
 
-It's now time to save the Blender file through File > Save, and export the Splash configuration through File > Export > Export to Splash.
-
+Click on 'Export tree' from the World node to export all the nodes connected to it, and call the output file 'configuration.json'
 
 ### Load the configuration in Splash
 This part is really easy. Either drop the newly created configuration file on the Splash window, or load it from the command line:

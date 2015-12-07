@@ -5,13 +5,28 @@ Once Splash is compiled, a Blender addon is packaged, ready for installation. Th
 - create a draft scene (textured objects + cameras) and export them as a Splash configuration file,
 - send in real-time, through shmdata, meshes and textures from Blender to Splash.
 
-To install it, open the Blender User Preferences window, select the "Add-ons" panel, then "Install from File...". Navigate to the ./addons/blender subdirectory of the Splash sources and choose "blenderSplash.zip". Now activate the addon which should appear in the "User" categorie.
+To install it, open the Blender User Preferences window, select the "Add-ons" panel, then "Install from File...". Navigate to the ./addons/blender subdirectory of the Splash sources and choose "blenderSplash.zip". Now activate the addon which should appear in the "User" categorie. The addon is also available separately from the [Splash releases page](https://github.com/paperManu/splash/releases), along some Blender examples.
 
 The addon adds a panel in the Tool shelf called "Splash", where you can activate the real-time sending of meshes (and choose its frequency). It is also possible to send textures through this panel, also they are not sent in real-time but once for each click.
 
 ![Blender realtime videomapping toolbox](./images/blender_video_mapping.jpeg)
 
-It also adds a subpanel in the Object section of the Properties view, named "Splash parameters". This subpanel is visible for meshes and cameras, and allows for chosing export parameters. The scene can then be exported through File > Export > Export to Splash.
+More importantly, it adds a new type of trees accessible through the "Node Editor" view. There, one can create from scratch a new configuration by linking nodes which hold the same parameters as their Splash counterparts. To add a new tree, select the "Splash tree" tree type in the menu bar, and click on "New".
 
-![Blender mesh export](./images/blender_export_object.jpeg)
-![Blender camera export](./images/blender_export_camera.jpeg)
+![Blender node view](./images/blender_node_view.png)
+
+To add a node, press Shift + A or use the tool shelf. Only the most useful objects are available in this addon. Basically, it is meant to give access to any kind of configuration, but not to some alternative uses of Splash. The following nodes are available (see the Software architecture pages for reference):
+- World
+- Scene
+- Window
+- Camera
+- Object
+- Mesh
+- Image, which also gives access to Syphon textures
+- Gui, which is a special Window dedicated to displaying the user interface. It has to be the first node linked to the first Scene of the configuration.
+
+Any configuration has to have one World node, at least one Scene, one Window and one Camera. It also needs one Object, Image and Mesh to have something to project. The simplest (useful) configuration then looks like this:
+
+![Simplest configuration](./images/blender_node_example.png)
+
+Once the configuration is complete, the exportation is done through the "Export tree" button of the World node. Note that there can be multiple Word nodes, allowing for multiple configurations to be held in a single tree. If a Blender mesh has been selected through a Mesh node, it will be exported as an OBJ file. And if a Blender camera has been selected through a Camera node, its parameters (intrinsics and extrinsics) will be used during the export.
