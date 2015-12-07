@@ -42,7 +42,7 @@ And you are done with dependencies. If your distribution is not compatible with 
 The packaged version needs to be updated, so it is best to compile it by hand. Note that although what follows compiles the develop branch, it is more likely to contain bugs alongside new features / optimizations so if you experience crash you can try with the master branch.
 
     sudo apt-get install build-essential git-core subversion cmake automake libtool clang libxrandr-dev libxi-dev libboost-system-dev
-    sudo apt-get install libglm-dev libglew-dev libopenimageio-dev libshmdata-1.0-dev libjsoncpp-dev libgsl0-dev libzmq3-dev libsnappy-dev libgphoto2-dev
+    sudo apt-get install libglm-dev libopenimageio-dev libshmdata-1.0-dev libjsoncpp-dev libgsl0-dev libzmq3-dev libsnappy-dev libgphoto2-dev
     sudo apt-get install libglfw3-dev libxinerama-dev libxcursor-dev
     sudo apt-get install libavformat-dev libavcodec-dev libavutil-dev libswscale-dev portaudio19-dev libltc-dev
 
@@ -72,12 +72,12 @@ You can now install the command line tools we will need to download and compile 
 
     sudo port install automake autoconf libtool cmake git pkgconfig
 
-Grab and install OpenImageIO, the only library needed by Splash which is not packaged in MacPorts or Homebrew:
+Grab and install OpenImageIO, the only library needed by Splash which is not packaged in MacPorts:
 
     sudo port install tiff openexr libpng boost
     git clone https://github.com/OpenImageIO/oiio
     cd oiio
-    git checkout Release-1.5.18
+    git checkout RB-1.6
     mkdir build && cd build
     cmake ..
     make && sudo make install
@@ -85,7 +85,7 @@ Grab and install OpenImageIO, the only library needed by Splash which is not pac
 
 We then install Shmdata, which depends on GStreamer. Note that Shmdata is only needed if you want Splash to communicate with other Shmdata-compatible softwares. If you want to read video files or feed Splash through Syphon, you can skip this step.
 
-    sudo port install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev python3-dev
+    sudo port install gstreamer1 python34
     git clone https://github.com/nicobou/shmdata
     cd shmdata
     ./autogen.sh && ./configure
@@ -96,7 +96,7 @@ Install all the other dependencies:
 
     sudo port install jsoncpp snappy
     sudo port install gsl zmq cppzmq
-    sudo port install glfw glm glew
+    sudo port install glfw glm
     sudo port install ffmpeg
 
 And then grab and install Splash:
@@ -111,14 +111,15 @@ You should now be able to launch Splash:
 
     splash --help
 
-It is also possible to create an app bundle automatically, the resulting bundle will be placed in the 'osx' subdirectory:
+It is also possible to create an app bundle automatically, the resulting bundle will be placed in the 'osx' subdirectory. You need to install a small tool which will take care of bundling the necessary libraries:
 
     git clone https://github.com/auriamg/macdylibbundler
-    cd dylibbundler
+    cd macdylibbundler
     make && sudo make install
     cd ..
     git clone https://github.com/paperManu/splash
     cd splash
+    git submodule update --init
     ./build_osx.sh
 
 Remember that it is a very early port to OSX. Please report any issue you encounter!
