@@ -65,13 +65,7 @@ Switch back to textured view with Ctrl + T, and save the result with Ctrl + S. T
 
 
 ### Add some video to play
-The final step is to replace the static texture used previously with a film. As there is not yet a Blender importer to help us with that, we will have to fiddle in the configuration file and modify it by hand. It is not very hard to do:
-
-- open the configuration file. It is basically a json file, so it is very easy to go through it,
-- find the section name "image_yourObject", yourObject being obviously the name of the object exported from Blender,
-- modify its type from "image" to "image_ffmpeg",
-- modify the path to the file to read, to point to an existing video file,
-- save and reload the configuration file in Splash.
+The final step is to replace the static texture used previously with a film. Still in Splash, go to the Media panel. There you have a list of the inputs of your configuration and you can modify them. Select the only object in the list, that change its type from "image" to "video". Next, update the "file" attribute with the full path to a video file.
 
 And that's it, you should now see the video playing onto the object, according to the UV coordinates created in Blender. Here I set the same coordinates for all faces of the cube, so that the same video is mapped on each one of them.
 
