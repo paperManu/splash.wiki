@@ -7,6 +7,7 @@ As said earlier, Splash was made very modular to handle situations outside the s
 - *images*: image source, be it static or a video
 - *mesh*: a mesh (and its UV mapping) corresponding to the projection surface, described as vertices and uv coordinates.
 - *object*: utility class to specify which image will be mapped on which mesh.
+- *python*: controller based on a Python script.
 - *queue*: allows for creating a timed playlist of video sources.
 
 The other, less useful (but who knows) objects, are usually created automatically when needed. It is still possible to create them by hand if you have some very specific needs (or if you are a control freak):
@@ -168,6 +169,12 @@ Attributes:
 - normalExponent: [n] If set to anything but 0.0, set the exponent applied to the normal factor for blending computation
 - scale: [n] Set the object scale
 - fill: [s] Set the fill type (texture, wireframe or color)
+
+### python
+Links to nothing, as a controller it only has to be in a Scene.
+
+Attributes:
+- file: [s] Set the path to the source Python file
 
 ### scene
 A *Scene* is contained in a process and linked to a given GPU. It handles the objects configured in its context, as well as the render loop.
