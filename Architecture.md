@@ -34,37 +34,60 @@ Links to:
 
 Attributes:
 
-- displayCalibration: [n] If set to 1, display the calibration points
-- forward: [n] Move the camera forward along its Z axis
-- size: [n, n] Set the render size
-- flashBG: [n] If set to 1, switch background to light gray
-- addCalibrationPoint: [n, n, n] Add a calibration point at the given position
-- removeCalibrationPoint: [n, n, n] Remove the calibration point given its 3D coordinates
-- activateColorLUT: [n] Activate the color lookup table. If set to 2, switches its status
-- colorTemperature: [n] Set the color temperature correction
-- colorLUT: [v] Set the color lookup table
-- moveTarget: [n, n, n] Move the target by the specified vector
-- fov: [n] Set the camera field of view
-- brightness: [n] Set the camera brightness
-- frame: [n] If set to 1, draws a frame around the camera
-- blendPrecision: [n] Set the blending precision
-- rotateAroundTarget: [n, n, n] Rotate around the target point by the given Euler angles
 - colorMixMatrix: [v] Set the color correction matrix
-- up: [n, n, n] Set the camera up vector
-- displayAllCalibrations: [n] If set to 1, display all calibration points from other cameras
-- pan: [n, n, n] Move the camera in its focal plane
+- rotateAroundTarget: [n, n, n] Rotate around the target point by the given Euler angles
+- colorLUT: [v] Set the color lookup table
 - blendWidth: [n] Set the projectors blending width
-- principalPoint: [n, n] Set the principal point of the lens (for lens shifting)
-- moveEye: [n, n, n] Move the eye by the specified vector
+- activateColorLUT: [n] Activate the color lookup table. If set to 2, switches its status
+- displayAllCalibrations: [n] If set to 1, display all calibration points from other cameras
 - target: [n, n, n] Set the camera target position
-- hide: [n] If set to 1, prevent from drawing this camera
-- weightedCalibrationPoints: [n] If set to 1, calibration points located near the edges are more weight in the calibration
-- wireframe: [n] If set to 1, draws all linked objects as wireframes
-- moveCalibrationPoint: [n, n] Move the target calibration point in the 2D projection space
-- 16bits: [n] Set to 1 for the camera to render in 16bits per component (otherwise 8bpc)
-- rotateAroundPoint: [n, n, n, n, n, n] Rotate around a given point by the given Euler angles
-- setCalibrationPoint: [n, n] Set the 2D projection of a calibration point
 - eye: [n, n, n] Set the camera position
+- setCalibrationPoint: [n, n] Set the 2D projection of a calibration point
+- addCalibrationPoint: [n, n, n] Add a calibration point at the given position
+- weightedCalibrationPoints: [n] If set to 1, calibration points located near the edges are more weight in the calibration
+- colorTemperature: [n] Set the color temperature correction
+- frame: [n] If set to 1, draws a frame around the camera
+- 16bits: [n] Set to 1 for the camera to render in 16bits per component (otherwise 8bpc)
+- principalPoint: [n, n] Set the principal point of the lens (for lens shifting)
+- up: [n, n, n] Set the camera up vector
+- forward: [n] Move the camera forward along its Z axis
+- moveCalibrationPoint: [n, n] Move the target calibration point in the 2D projection space
+- pan: [n, n, n] Move the camera in its focal plane
+- flashBG: [n] If set to 1, switch background to light gray
+- moveEye: [n, n, n] Move the eye by the specified vector
+- hide: [n] If set to 1, prevent from drawing this camera
+- wireframe: [n] If set to 1, draws all linked objects as wireframes
+- displayCalibration: [n] If set to 1, display the calibration points
+- colorWireframe: [n, n, n, n] Set the color for the wireframe rendering
+- removeCalibrationPoint: [n, n, n] Remove the calibration point given its 3D coordinates
+- blendPrecision: [n] Set the blending precision
+- size: [n, n] Set the render size
+- fov: [n] Set the camera field of view
+- moveTarget: [n, n, n] Move the target by the specified vector
+- brightness: [n] Set the camera brightness
+- rotateAroundPoint: [n, n, n, n, n, n] Rotate around a given point by the given Euler angles
+
+### filter
+This class applies a filtering shader on the input image or texture.
+
+Links from:
+
+- image
+- texture
+
+Links to:
+
+- object
+
+Attributes:
+
+- contrast: [n] Set the contrast for the linked texture
+- blackLevel: [n] Set the black level for the linked texture
+- colorTemperature: [n] Set the color temperature correction for the linked texture
+- 16bits: [n] Set to 1 for the filter to be rendered in 16bits per component (otherwise 8bpc)
+- saturation: [n] Set the saturation for the linked texture
+- invertChannels: [n] Invert red and blue channels
+- brightness: [n] Set the brightness for the linked texture
 
 ### image
 This class reads a single image from a given file.
@@ -91,20 +114,27 @@ This class reads a video file. As it derives from the image class, it shares all
 Attributes:
 
 - file: [s] Image file to load
-- seek: [n] Change the read position in the video file
+- flop: [n] Mirrors the image on the X axis
 - pattern: [n] Set to 1 to replace the image with a pattern
-- benchmark: [n] Set to 1 to resend the image even when not updated
 - srgb: [n] Set to 1 if the image file is stored as sRGB
 - flip: [n] Mirrors the image on the Y axis
-- flop: [n] Mirrors the image on the X axis
+- bufferSize: [n] Set the maximum buffer size for the video (in MB)
+- benchmark: [n] Set to 1 to resend the image even when not updated
+- seek: [n] Change the read position in the video file
 
 ### image_opencv
 This class reads a video capture input, using OpenCV capabilities. As it derives from the image class, it shares all its attributes and behaviors.
 
 Attributes:
 
-- size: [n, n] desired capture size (real size may differ)
-- framerate: [n] desired capture framerate (may also differ)
+- file: [s] Image file to load
+- flop: [n] Mirrors the image on the X axis
+- pattern: [n] Set to 1 to replace the image with a pattern
+- size: [n, n] Set the desired capture resolution
+- srgb: [n] Set to 1 if the image file is stored as sRGB
+- flip: [n] Mirrors the image on the Y axis
+- framerate: [n] Set the desired capture framerate
+- benchmark: [n] Set to 1 to resend the image even when not updated
 
 ### image_shmdata
 This class reads a video stream from a shmdata socket. As it derives from the image class, it shares all its attributes and behaviors.
@@ -112,11 +142,26 @@ This class reads a video stream from a shmdata socket. As it derives from the im
 Attributes:
 
 - file: [s] Image file to load
-- pattern: [n] Set to 1 to replace the image with a pattern
+- flop: [n] Mirrors the image on the X axis
 - benchmark: [n] Set to 1 to resend the image even when not updated
 - srgb: [n] Set to 1 if the image file is stored as sRGB
 - flip: [n] Mirrors the image on the Y axis
+- pattern: [n] Set to 1 to replace the image with a pattern
+
+### image_gphoto
+This class reads images from a gPhoto-compatible camera.
+
+Attributes:
+
+- file: [s] Image file to load
 - flop: [n] Mirrors the image on the X axis
+- shutterspeed: [n] Set the camera shutter speed
+- srgb: [n] Set to 1 if the image file is stored as sRGB
+- pattern: [n] Set to 1 to replace the image with a pattern
+- isospeed: [n] Set the ISO value of the camera
+- aperture: [n] Set the aperture of the lens
+- flip: [n] Mirrors the image on the Y axis
+- benchmark: [n] Set to 1 to resend the image even when not updated
 
 ### mesh
 Links from: None
@@ -161,14 +206,14 @@ Links to:
 
 Attributes:
 
-- sideness: [n] If set to 0 or 1, the object is single-sided. If set to 2, it is double-sided
-- rotation: [n, n, n] Set the object rotation
-- activateVertexBlending: [n] If set to 1, activate vertex blending
-- position: [n, n, n] Set the object position
-- color: [n, n, n, n] Set the object color, if the fill setting is set accordingly
-- normalExponent: [n] If set to anything but 0.0, set the exponent applied to the normal factor for blending computation
 - scale: [n] Set the object scale
-- fill: [s] Set the fill type (texture, wireframe or color)
+- position: [n, n, n] Set the object position
+- normalExponent: [n] If set to anything but 0.0, set the exponent applied to the normal factor for blending computation
+- activateVertexBlending: [n] If set to 1, activate vertex blending
+- color: [n, n, n, n] Set the object color, if the fill setting is set accordingly
+- sideness: [n] If set to 0 or 1, the object is single-sided. If set to 2, it is double-sided
+- fill: [s] Set the fill type (texture, wireframe, or color). A fourth choice is available: userDefinedFilter. The fragment shader has to be defined manually then.
+- rotation: [n, n, n] Set the object rotation
 
 ### python
 Links to nothing, as a controller it only has to be in a Scene.
@@ -223,15 +268,15 @@ Links to: None
 
 Attributes:
 
-- gamma: [n] Set the gamma correction for this window
-- size: [n, n] Set the window dimensions
-- swapInterval: [n] Set the window swap interval
+- srgb: [n] If set to 1, the window is drawn in the sRGB color space
+- fullscreen: [n] Set the window as fullscreen given the screen index
 - layout: [n] Set the placement of the various input textures
 - position: [n, n] Set the window position
-- fullscreen: [n] Set the window as fullscreen given the screen index
-- swapTestColor: [n, n, n, n] Set the swap test color
+- size: [n, n] Set the window dimensions
+- swapInterval: [n] Set the window swap interval
 - decorated: [n] If set to 0, the window is drawn without decoration
-- srgb: [n] If set to 1, the window is drawn in the sRGB color space
+- swapTestColor: [n, n, n, n] Set the swap test color
+- gamma: [n] Set the gamma correction for this window
 - swapTest: [n] Activate video swap test if set to 1
 
 ### world
@@ -243,5 +288,29 @@ Links to: None
 
 Attributes:
 
-- computeBlending [s]: can be set to "once", "continuous", or anything else to not compute the blending
-- framerate [n]: refresh rate of the *World* main loop. Setting a value higher than the display refresh rate may help reduce latency between video input and output.
+- quit: [] Ask the world to quit
+- addObject: [s] Add an object to the scenes
+- sendAll: [s, s] Send to the given object in all Scenes the given message (all following arguments)
+- replaceObject: [s, s] Replace the given object by an object of the given type, and links the new object to the objects given by the following parameters
+- save: [] Save the configuration to the current file (or a new one if a name is given as parameter)
+- mediaPath: [s] Path to the media files
+- forceRealtime: [n] Ask the scheduler to run Splash with realtime priority.
+- clockDeviceName: [s] Set the audio device name from which to read the LTC clock signal
+- framerate: [n] Set the refresh rate for the world (no relation to video framerate)
+- computeBlending: [s] Ask for blending computation. Parameter can be: once, continuous, or anything else to deactivate blending
+- getAttributeDescription: [s, s] Ask the given object for the description of the given attribute
+- wireframe: [n] Show all meshes as wireframes if set to 1
+- copyCameraParameters: [s] Copy the camera parameters from the given configuration file (based on camera names)
+- sendAllScenes: [s] Send the given message to all Scenes
+- swapTest: [n] Activate video swap test if set to 1
+- configurationPath: [s] Path to the configuration files
+- getAttribute: [s, s] Ask the given object for the given attribute
+- loadConfig: [s] Load the given configuration file
+- deleteObject: [s] Delete an object given its name
+- pong: [s] Answer to ping
+- forceCoreAffinity: [n] Enforce the World and Scene loops onto their own cores. The thread pool will use the remaining cores.
+- loadProject: [s] Load only the configuration of images, textures and meshes
+- sendToMasterScene: [s] Send the given message to the master Scene
+- saveProject: [s] Save only the configuration of images, textures and meshes
+- sceneLaunched: [] Message sent by Scenes to confirm they are running
+- flashBG: [n] Switches the background color from black to light grey

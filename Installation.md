@@ -18,7 +18,7 @@ Splash relies on a few libraries to get the job done. These libraries are:
 A few more libraries are used as submodules in the git repository:
 
 - [ImGui](https://github.com/ocornut/imgui) to draw the GUI,
-- [bandit](https://github.com/joakinkarlsson/bandit) to do some unit testing,
+- [doctest](https://github.com/onqtam/doctest/) to do some unit testing,
 - [Piccante](https://github.com/banterle/piccante) to create HDR images,
 - [libltc](http://x42.github.io/libltc/) to read timecodes from an audio input,
 - [JsonCpp](http://jsoncpp.sourceforge.net) to load and save the configuration,
@@ -61,8 +61,6 @@ Then log out and log back in.
 And that's it, you can move on the the [Walkthrough](./Walkthrough) page.
 
 #### Mac OSX
-
-Before anything, note that you can grab the latest release version of Splash for OSX right [here](https://github.com/paperManu/splash/releases), as an application bundle.
 
 OSX installation is still a work in progress and has not been extensively tested (far from it!). Also, our current tests have shown that it is far easier to install on OSX version 10.9 or newer, as they switched from libstdc++ (GCC standard library) to libc++ (Clang standard library) as default which seems to solve tedious linking issues.
 

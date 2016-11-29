@@ -5,7 +5,7 @@ The user interface is currently separated in two parts: the first one is the jso
 
 The second part is a GUI which appears in the very first Window created (this means that if you prefer having the GUI in its own window, you can specify the first window as empty, i.e. no link to anything, this can be very handy). Once Splash is launched, the GUI appears by pressing Ctrl + Tab. The Splash Control Panel is divided in subpanels, as follows:
 
-![Splash control panel](./images/gui.jpeg)
+![Splash control panel](./images/gui.png)
 
 - Base commands: contains very generic commands, like saving and computing the blending map,
 - Timings: shows a few timings regarding the performance of Splash, like the framerate,

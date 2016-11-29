@@ -42,7 +42,7 @@ Now we have to click on 'Export tree' from the World node, which will export all
 Now is the time to run Splash with our newly created configuration file. To do so, either open Splash with a default configuration file (this will be the case on OSX if you launch the application bundle) and drag&drop the new configuration file onto one of the windows ; or launch Splash in command line with the configuration file as a parameter:
 
 ``` bash
-splash -o configuration.json
+splash configuration.json
 ```
 
 Two windows will appear. One is the window you set up previously, appearing on the video-projector and displaying the box, though not calibrated at all. The other window appears blank, but a simple Ctrl + Tab on it will show the GUI, which will be helpful to go forward. You can navigate through the GUI, the important panel being 'Views'. Open it, and select the camera we set up in Blender (which is subtly named 'Camera'). What is displayed in the 3D view is now exactly what is projected through the video-projector (well, except for the scale).
@@ -108,7 +108,7 @@ Click on 'Export tree' from the World node to export all the nodes connected to 
 This part is really easy. Either drop the newly created configuration file on the Splash window, or load it from the command line:
 
 ``` bash
-splash -o configuration.json
+splash configuration.json
 ```
 
 Two windows will appear, one borderless (and fullscreen if set correctly) and another one which will show the GUI when pressing Ctrl + Tab. The most useful command in Splash in this case it the switch from Wireframe to Textured, either using the keyboard shortcuts (Ctrl + W and Ctrl + T) or from the GUI.

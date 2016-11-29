@@ -73,7 +73,7 @@ Also, do not forget to save the calibration once you are happy with the results!
 Blending
 --------
 
-There are two algorithms implemented for blending computation: the first one is based on a blending map, a texture mapped using the UV coordinates of the mesh and storing the number and influence of all the videoprojectors; the second one uses vertex attributes to store this data. The selection is automatically done based on the available OpenGL context version as the latter method is considered to be more precise and advanced than the former. A context version of at least 4.3 activates the vertex blending.
+The blending algorithm uses vertex attributes to store the blending attributes. An OpenGL context version of at least 4.3 activates the vertex blending, otherwise no blending is available.
 
 To activate the blending, and as long as calibration is done correctly, one only has to press Ctrl + 'B'. If vertex blending is available, pressing Ctrl + Alt + 'B' will recalculate the blending at each frame (meaning that it can handle moving objects!).
 
