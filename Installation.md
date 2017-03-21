@@ -28,7 +28,7 @@ A few more libraries are used as submodules in the git repository:
 
 #### Linux
 
-The current release of Splash has currently only been compiled and tested on Ubuntu (version 16.04 and higher) and Mint 18 and higher. The easy way to install it is to get the Debian archive from the [release page](https://github.com/paperManu/splash/releases), and install it with :
+The current release of Splash has currently only been compiled and tested on Ubuntu (version 16.04 and higher) and Mint 18 and higher. The easy way to install it is to get the Debian archive from the [release page](https://github.com/sat-metalab/splash/releases), and install it with :
 
     sudo apt install <download path>/splash-<version>-Linux.deb
 
@@ -39,7 +39,7 @@ You can also compile Splash by hand, especially if you are curious about its int
     sudo apt install libglfw3-dev libxinerama-dev libxcursor-dev python3-dev
     sudo apt install libavformat-dev libavcodec-dev libavutil-dev libswscale-dev portaudio19-dev
 
-    git clone git://github.com/paperManu/splash
+    git clone git://gitlab.com/sat-metalab/splash
     cd splash
     git submodule update --init
     mkdir -p build && cd build
@@ -58,7 +58,7 @@ If you want to have access to realtime scheduling within Splash, you need to cre
 
 Then log out and log back in.
 
-If you want to specify some defaults values for the objects, you can set the environment variable SPLASH_DEFAULTS with the path to a file defining default values for given types. An example of such a file can be found in [data/splashrc](https://github.com/paperManu/splash/data/splashrc)
+If you want to specify some defaults values for the objects, you can set the environment variable SPLASH_DEFAULTS with the path to a file defining default values for given types. An example of such a file can be found in [data/splashrc](https://gitlab.com/sat-metalab/splash/blob/master/data/splashrc)
 
 And that's it, you can move on the the [Walkthrough](./Walkthrough) page.
 
@@ -77,7 +77,7 @@ You can now install the command line tools we will need to download and compile 
 We then install Shmdata, which depends on GStreamer. Note that Shmdata is only needed if you want Splash to communicate with other Shmdata-compatible softwares. If you want to read video files or feed Splash through Syphon, you can skip this step.
 
     sudo port install gstreamer1 python35
-    git clone https://github.com/nicobou/shmdata
+    git clone https://gitlab.com/sat-metalab/shmdata
     cd shmdata
     ./autogen.sh && ./configure
     make && sudo make install
@@ -89,7 +89,7 @@ Install all the other dependencies:
 
 And then grab and install Splash:
 
-    git clone https://github.com/paperManu/splash
+    git clone https://gitlab.com/sat-metalab/splash
     cd splash
     git submodule update --init
     mkdir -p build && cd build
@@ -102,7 +102,7 @@ You should now be able to launch Splash:
 
 It is also possible to create an app bundle automatically, the resulting bundle will be placed in the 'osx' subdirectory:
 
-    git clone https://github.com/paperManu/splash
+    git clone https://gitlab.com/sat-metalab/splash
     cd splash
     git submodule update --init
     mkdir -p build && cd build
