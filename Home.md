@@ -6,7 +6,7 @@ Splash
 Introduction
 ------------
 
-**TL;DR**: go to [Installation](./Installation) to setup Splash, and then to [Walkthrough](./Walkthrough) to have an overview of how to use it. For OSX users, the latest build as an application bundle can be found [there](https://github.com/paperManu/splash/releases/).
+**TL;DR**: go to [Installation](./Installation) to setup Splash, and then to [Walkthrough](./Walkthrough) to have an overview of how to use it. For OSX users, there used to be a bundled version but because of the lack of time it is not maintained currently. Feel free to contact me if you are willing to help.
 
 ### About
 Splash is a free (as in GPL) modular mapping software. Provided that the user creates a 3D model with UV mapping of the projection surface, Splash will take care of calibrating the videoprojectors (intrinsic and extrinsic parameters, blending and color), and feed them with the input video sources. Splash can handle multiple inputs, mapped on multiple 3D models, and has been tested with up to eight outputs on two graphic cards. It currently runs on a single computer but support for multiple computers mapping together is planned.
@@ -35,4 +35,4 @@ This project can be found either on the [SAT Metalab repository](https://gitlab.
 
 ### Sponsors
 This project is made possible thanks to the [Society for Arts and Technologies](http://www.sat.qc.ca) (also known as SAT).
-Thanks to the Ministère du Développement économique, de l'Innovation et de l'Exportation du Québec (MDEIE).
+Thanks to the Ministère de l'Economie, de la Science et de l'Innovation (MESI).

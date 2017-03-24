@@ -5,6 +5,7 @@ As said earlier, Splash was made very modular to handle situations outside the s
 - *camera*: a virtual camera, corresponding to a given videoprojector. Its view is rendered in an offscreen buffer.
 - *window*: a window is meant to be outputted on a given video output. Usually it is linked to a specific camera.
 - *images*: image source, be it static or a video
+- *filter*: filters applied to images. The default filter gives standard control over the input, the user can specify his own GLSL shader (see [Filters](./Filters))
 - *mesh*: a mesh (and its UV mapping) corresponding to the projection surface, described as vertices and uv coordinates.
 - *object*: utility class to specify which image will be mapped on which mesh.
 - *python*: controller based on a Python script.
@@ -23,6 +24,14 @@ Objects description
 
 This section describes the object types which are of use to the final user. Some other types exist but are meant to be used internally or for testing purposes.
 
+### blender
+This object controls the blending of the Cameras in the Scene it is created in (automatically).
+
+Attributes:
+
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- mode: [s] Set the blending mode. Can be 'none', 'once' or 'continuous'
+
 ### camera
 Links from:
 
@@ -34,38 +43,40 @@ Links to:
 
 Attributes:
 
-- colorMixMatrix: [v] Set the color correction matrix
-- rotateAroundTarget: [n, n, n] Rotate around the target point by the given Euler angles
-- colorLUT: [v] Set the color lookup table
-- blendWidth: [n] Set the projectors blending width
-- activateColorLUT: [n] Activate the color lookup table. If set to 2, switches its status
-- displayAllCalibrations: [n] If set to 1, display all calibration points from other cameras
-- target: [n, n, n] Set the camera target position
 - eye: [n, n, n] Set the camera position
-- setCalibrationPoint: [n, n] Set the 2D projection of a calibration point
-- addCalibrationPoint: [n, n, n] Add a calibration point at the given position
-- weightedCalibrationPoints: [n] If set to 1, calibration points located near the edges are more weight in the calibration
-- colorTemperature: [n] Set the color temperature correction
-- frame: [n] If set to 1, draws a frame around the camera
-- 16bits: [n] Set to 1 for the camera to render in 16bits per component (otherwise 8bpc)
-- principalPoint: [n, n] Set the principal point of the lens (for lens shifting)
-- up: [n, n, n] Set the camera up vector
-- forward: [n] Move the camera forward along its Z axis
-- moveCalibrationPoint: [n, n] Move the target calibration point in the 2D projection space
 - pan: [n, n, n] Move the camera in its focal plane
-- flashBG: [n] If set to 1, switch background to light gray
-- moveEye: [n, n, n] Move the eye by the specified vector
-- hide: [n] If set to 1, prevent from drawing this camera
-- wireframe: [n] If set to 1, draws all linked objects as wireframes
-- displayCalibration: [n] If set to 1, display the calibration points
-- colorWireframe: [n, n, n, n] Set the color for the wireframe rendering
-- removeCalibrationPoint: [n, n, n] Remove the calibration point given its 3D coordinates
-- blendPrecision: [n] Set the blending precision
+- frame: [n] If set to 1, draws a frame around the camera
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- setCalibrationPoint: [n, n] Set the 2D projection of a calibration point
+- principalPoint: [n, n] Set the principal point of the lens (for lens shifting)
 - size: [n, n] Set the render size
-- fov: [n] Set the camera field of view
 - moveTarget: [n, n, n] Move the target by the specified vector
+- rotateAroundTarget: [n, n, n] Rotate around the target point by the given Euler angles
+- showCameraCount: [n] If set to 1, shows visually the camera count, encoded in binary in RGB (blending has to be activated)
+- wireframe: [n] If set to 1, draws all linked objects as wireframes
+- 16bits: [n] Set to 1 for the camera to render in 16bits per component (otherwise 8bpc)
+- up: [n, n, n] Set the camera up vector
+- hide: [n] If set to 1, prevent from drawing this camera
+- colorMixMatrix: [v] Set the color correction matrix
 - brightness: [n] Set the camera brightness
+- displayCalibration: [n] If set to 1, display the calibration points
+- weightedCalibrationPoints: [n] If set to 1, calibration points located near the edges are more weight in the calibration
+- activateColorLUT: [n] Activate the color lookup table. If set to 2, switches its status
+- forward: [n] Move the camera forward along its Z axis
+- blendWidth: [n] Set the projectors blending width
+- colorLUT: [v] Set the color lookup table
+- colorTemperature: [n] Set the color temperature correction
+- displayAllCalibrations: [n] If set to 1, display all calibration points from other cameras
+- moveCalibrationPoint: [n, n] Move the target calibration point in the 2D projection space
+- target: [n, n, n] Set the camera target position
+- colorWireframe: [n, n, n, n] Set the color for the wireframe rendering
+- addCalibrationPoint: [n, n, n] Add a calibration point at the given position
+- removeCalibrationPoint: [n, n, n] Remove the calibration point given its 3D coordinates
+- moveEye: [n, n, n] Move the eye by the specified vector
+- flashBG: [n] If set to 1, switch background to light gray
+- fov: [n] Set the camera field of view
 - rotateAroundPoint: [n, n, n, n, n, n] Rotate around a given point by the given Euler angles
+- blendPrecision: [n] Set the blending precision
 
 ### filter
 This class applies a filtering shader on the input image or texture.
@@ -101,67 +112,87 @@ Links to:
 
 Attributes:
 
-- file: [s] Image file to load
-- pattern: [n] Set to 1 to replace the image with a pattern
-- benchmark: [n] Set to 1 to resend the image even when not updated
-- srgb: [n] Set to 1 if the image file is stored as sRGB
-- flip: [n] Mirrors the image on the Y axis
 - flop: [n] Mirrors the image on the X axis
+- srgb: [n] Set to 1 if the image file is stored as sRGB
+- file: [s] Image file to load
+- benchmark: [n] Set to 1 to resend the image even when not updated
+- pattern: [n] Set to 1 to replace the image with a pattern
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- flip: [n] Mirrors the image on the Y axis
 
 ### image_ffmpeg
 This class reads a video file. As it derives from the image class, it shares all its attributes and behaviors.
 
 Attributes:
 
-- file: [s] Image file to load
-- flop: [n] Mirrors the image on the X axis
-- pattern: [n] Set to 1 to replace the image with a pattern
-- srgb: [n] Set to 1 if the image file is stored as sRGB
-- flip: [n] Mirrors the image on the Y axis
-- bufferSize: [n] Set the maximum buffer size for the video (in MB)
-- benchmark: [n] Set to 1 to resend the image even when not updated
 - seek: [n] Change the read position in the video file
+- flop: [n] Mirrors the image on the X axis
+- bufferSize: [n] Set the maximum buffer size for the video (in MB)
+- file: [s] Image file to load
+- benchmark: [n] Set to 1 to resend the image even when not updated
+- pattern: [n] Set to 1 to replace the image with a pattern
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- audioDeviceOutput: [s] Name of the audio device to send the audio to (i.e. Jack writable client)
+- flip: [n] Mirrors the image on the Y axis
+- srgb: [n] Set to 1 if the image file is stored as sRGB
 
 ### image_opencv
 This class reads a video capture input, using OpenCV capabilities. As it derives from the image class, it shares all its attributes and behaviors.
 
 Attributes:
 
-- file: [s] Image file to load
-- flop: [n] Mirrors the image on the X axis
-- pattern: [n] Set to 1 to replace the image with a pattern
-- size: [n, n] Set the desired capture resolution
-- srgb: [n] Set to 1 if the image file is stored as sRGB
-- flip: [n] Mirrors the image on the Y axis
 - framerate: [n] Set the desired capture framerate
+- flop: [n] Mirrors the image on the X axis
+- srgb: [n] Set to 1 if the image file is stored as sRGB
+- file: [s] Image file to load
 - benchmark: [n] Set to 1 to resend the image even when not updated
+- pattern: [n] Set to 1 to replace the image with a pattern
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- flip: [n] Mirrors the image on the Y axis
+- size: [n, n] Set the desired capture resolution
 
 ### image_shmdata
 This class reads a video stream from a shmdata socket. As it derives from the image class, it shares all its attributes and behaviors.
 
 Attributes:
 
-- file: [s] Image file to load
 - flop: [n] Mirrors the image on the X axis
-- benchmark: [n] Set to 1 to resend the image even when not updated
 - srgb: [n] Set to 1 if the image file is stored as sRGB
-- flip: [n] Mirrors the image on the Y axis
+- file: [s] Image file to load
+- benchmark: [n] Set to 1 to resend the image even when not updated
 - pattern: [n] Set to 1 to replace the image with a pattern
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- flip: [n] Mirrors the image on the Y axis
 
 ### image_gphoto
 This class reads images from a gPhoto-compatible camera.
 
 Attributes:
 
-- file: [s] Image file to load
 - flop: [n] Mirrors the image on the X axis
 - shutterspeed: [n] Set the camera shutter speed
 - srgb: [n] Set to 1 if the image file is stored as sRGB
-- pattern: [n] Set to 1 to replace the image with a pattern
-- isospeed: [n] Set the ISO value of the camera
-- aperture: [n] Set the aperture of the lens
-- flip: [n] Mirrors the image on the Y axis
+- file: [s] Image file to load
 - benchmark: [n] Set to 1 to resend the image even when not updated
+- pattern: [n] Set to 1 to replace the image with a pattern
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- aperture: [n] Set the aperture of the lens
+- isospeed: [n] Set the ISO value of the camera
+- flip: [n] Mirrors the image on the Y axis
+
+### image_v4l2
+This class reads frames from a Video4Linux2 compatible input.
+
+Attributes:
+
+- flop: [n] Mirrors the image on the X axis
+- pixelFormat: [s] Set the desired output format, either RGB or YUYV
+- srgb: [n] Set to 1 if the image file is stored as sRGB
+- file: [s] Image file to load
+- benchmark: [n] Set to 1 to resend the image even when not updated
+- pattern: [n] Set to 1 to replace the image with a pattern
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- flip: [n] Mirrors the image on the Y axis
 
 ### mesh
 Links from: None
@@ -173,8 +204,9 @@ Links to:
 
 Attributes:
 
-- benchmark: [n] Set to 1 to resend the image even when not updated
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
 - file: [s] Mesh file to load
+- benchmark: [n] Set to 1 to resend the image even when not updated
 
 ### mesh_shmdata
 As this class derives from the class mesh, it shares all its attributes and behaviors
@@ -188,8 +220,9 @@ Links to:
 
 Attributes:
 
-- benchmark: [n] Set to 1 to resend the image even when not updated
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
 - file: [s] Mesh file to load
+- benchmark: [n] Set to 1 to resend the image even when not updated
 
 ### object
 Links from:
@@ -206,20 +239,42 @@ Links to:
 
 Attributes:
 
-- scale: [n] Set the object scale
-- position: [n, n, n] Set the object position
-- normalExponent: [n] If set to anything but 0.0, set the exponent applied to the normal factor for blending computation
-- activateVertexBlending: [n] If set to 1, activate vertex blending
-- color: [n, n, n, n] Set the object color, if the fill setting is set accordingly
 - sideness: [n] If set to 0 or 1, the object is single-sided. If set to 2, it is double-sided
-- fill: [s] Set the fill type (texture, wireframe, or color). A fourth choice is available: userDefinedFilter. The fragment shader has to be defined manually then.
+- position: [n, n, n] Set the object position
 - rotation: [n, n, n] Set the object rotation
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- color: [n, n, n, n] Set the object color, if the fill setting is set accordingly
+- activateVertexBlending: [n] If set to 1, activate vertex blending
+- scale: [n] Set the object scale
+- fill: [s] Set the fill type (texture, wireframe, or color). A fourth choice is available: userDefinedFilter. The fragment shader has to be defined manually then. Additional parameters are sent as #define directives to the shader compiler.
+- normalExponent: [n] If set to anything but 0.0, set the exponent applied to the normal factor for blending computation
 
 ### python
 Links to nothing, as a controller it only has to be in a Scene.
 
 Attributes:
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
 - file: [s] Set the path to the source Python file
+
+### queue
+A queue object (which can be seen as a playlist). Allows for queuing multiple media of any available type.
+
+Links from: None
+
+Links to:
+
+- texture
+- object
+- filter
+- window
+
+Attributes:
+
+- seek: [n] Seek through the playlist
+- pause: [n] Pause the queue if set to 1
+- useClock: [n] Use the master clock if set to 1
+- loop: [n] Set whether to loop through the queue or not
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
 
 ### scene
 A *Scene* is contained in a process and linked to a given GPU. It handles the objects configured in its context, as well as the render loop.
@@ -239,6 +294,42 @@ Attributes:
     - 0: disables any vSync
     - any positive integer: will wait for as many frames between each window update.
     - any negative integer: tries to use vSync except if render is too slow.
+
+### sink_shmdata
+A sink object which outputs to a shmdata shared memory a raw frame.
+
+Links from: any Texture object
+
+Links to: None
+
+Attributes:
+- socket: [s] Socket path to which data is sent
+- period: [n] Minimum period (in ms) between consecutive frames
+- opened: [n] If true, the sink lets frames through
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- caps: [s] Caps of the sent data
+- bufferCount: [n] Number of GPU buffers to use for data download to CPU memory
+
+### sink_shmdata_encoded
+A sink object which outputs to a shmdata shared memory an encoded video stream.
+
+Links from: any Texture object
+
+Links to: None
+
+Attributes:
+
+- bitrate: [n] Output encoded video target bitrate
+- codecOptions: [s] Codec options as a string following the format: "key1=value1, key2=value2, etc".
+Options can be listed with the following terminal command:
+$ ffmpeg -h encoder=ENCODER_NAME
+- period: [n] Minimum period (in ms) between consecutive frames
+- opened: [n] If true, the sink lets frames through
+- codec: [s] Desired codec
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- socket: [s] Socket path to which data is sent
+- caps: [s] Caps of the sent data
+- bufferCount: [n] Number of GPU buffers to use for data download to CPU memory
 
 
 ### texture_syphon
@@ -268,16 +359,34 @@ Links to: None
 
 Attributes:
 
-- srgb: [n] If set to 1, the window is drawn in the sRGB color space
-- fullscreen: [n] Set the window as fullscreen given the screen index
-- layout: [n] Set the placement of the various input textures
-- position: [n, n] Set the window position
-- size: [n, n] Set the window dimensions
-- swapInterval: [n] Set the window swap interval
 - decorated: [n] If set to 0, the window is drawn without decoration
 - swapTestColor: [n, n, n, n] Set the swap test color
+- swapInterval: [n] Set the window swap interval
+- position: [n, n] Set the window position
+- layout: [n] Set the placement of the various input textures
+- srgb: [n] If set to 1, the window is drawn in the sRGB color space
+- fullscreen: [n] Set the window as fullscreen given the screen index
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- size: [n, n] Set the window dimensions
 - gamma: [n] Set the gamma correction for this window
 - swapTest: [n] Activate video swap test if set to 1
+
+### warp
+Warping object, created automatically when a Camera is connected to a Window.
+
+Links from:
+
+- camera
+
+Links to:
+
+- window
+
+Attributes:
+
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
+- showControlPoint: [n] Show the control point given its index
+- showControlLattice: [n] If set to 1, show the control lattice
 
 ### world
 The *World* is a single object created at launch by Splash. It handles all the inputs and configuration read / write, and dispatches messages and various buffers to all *Scenes*. It is not possible to add another *World* to a Splash session, although it is possible to specify a few attributes in the configuration file.
@@ -288,29 +397,31 @@ Links to: None
 
 Attributes:
 
-- quit: [] Ask the world to quit
-- addObject: [s] Add an object to the scenes
-- sendAll: [s, s] Send to the given object in all Scenes the given message (all following arguments)
-- replaceObject: [s, s] Replace the given object by an object of the given type, and links the new object to the objects given by the following parameters
-- save: [] Save the configuration to the current file (or a new one if a name is given as parameter)
-- mediaPath: [s] Path to the media files
-- forceRealtime: [n] Ask the scheduler to run Splash with realtime priority.
-- clockDeviceName: [s] Set the audio device name from which to read the LTC clock signal
-- framerate: [n] Set the refresh rate for the world (no relation to video framerate)
-- computeBlending: [s] Ask for blending computation. Parameter can be: once, continuous, or anything else to deactivate blending
-- getAttributeDescription: [s, s] Ask the given object for the description of the given attribute
-- wireframe: [n] Show all meshes as wireframes if set to 1
-- copyCameraParameters: [s] Copy the camera parameters from the given configuration file (based on camera names)
 - sendAllScenes: [s] Send the given message to all Scenes
-- swapTest: [n] Activate video swap test if set to 1
-- configurationPath: [s] Path to the configuration files
-- getAttribute: [s, s] Ask the given object for the given attribute
-- loadConfig: [s] Load the given configuration file
+- forceRealtime: [n] Ask the scheduler to run Splash with realtime priority.
+- copyCameraParameters: [s] Copy the camera parameters from the given configuration file (based on camera names)
+- replaceObject: [s, s] Replace the given object by an object of the given type, and links the new object to the objects given by the following parameters
 - deleteObject: [s] Delete an object given its name
-- pong: [s] Answer to ping
-- forceCoreAffinity: [n] Enforce the World and Scene loops onto their own cores. The thread pool will use the remaining cores.
-- loadProject: [s] Load only the configuration of images, textures and meshes
-- sendToMasterScene: [s] Send the given message to the master Scene
+- wireframe: [n] Show all meshes as wireframes if set to 1
+- mediaPath: [s] Path to the media files
 - saveProject: [s] Save only the configuration of images, textures and meshes
+- getAttribute: [s, s] Ask the given object for the given attribute
+- getWorldAttribute: [s] Get a World's attribute and send it to the Scenes
+- priorityShift: [n] Shift to the default rendering priority value, for those cases where two objects should be rendered in a specific order. Higher value means lower priority
 - sceneLaunched: [] Message sent by Scenes to confirm they are running
+- pingTest: [n] Activate ping test if set to 1
+- forceCoreAffinity: [n] Enforce the World and Scene loops onto their own cores. The thread pool will use the remaining cores.
+- loadConfig: [s] Load the given configuration file
+- sendToMasterScene: [s] Send the given message to the master Scene
+- sendAll: [s, s] Send to the given object in all Scenes the given message (all following arguments)
+- logToFile: [n] If set to 1, the process holding the World will try to write log to file
+- getAttributeDescription: [s, s] Ask the given object for the description of the given attribute
+- save: [] Save the configuration to the current file (or a new one if a name is given as parameter)
+- swapTest: [n] Activate video swap test if set to 1
+- framerate: [n] Set the refresh rate for the world (no relation to video framerate)
+- addObject: [s] Add an object to the scenes
+- clockDeviceName: [s] Set the audio device name from which to read the LTC clock signal
+- quit: [] Ask the world to quit
+- loadProject: [s] Load only the configuration of images, textures and meshes
 - flashBG: [n] Switches the background color from black to light grey
+- configurationPath: [s] Path to the configuration files
