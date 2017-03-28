@@ -5,11 +5,13 @@ This section shows two different ways of using Splash through two examples. The 
 
 All these examples rely on the Blender exporter, so you need to install [Blender](https://blender.org) as well as the [Splash addon](./Blender_export).
 
-[Single projector example](#single_projector)
+__[Single projector example](#single_projector)__
 
-[Multi-projector example](#multi_projector)
+__[Multi-projector example](#multi_projector)__
 
-[Shape placement example](#shape_placement)
+__[Shape placement example](#shape_placement)__
+
+-------------------------------------------
 
 <a name="single_projector"></a>
 Single projector example

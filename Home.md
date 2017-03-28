@@ -1,6 +1,6 @@
 Splash
 ======
-![Icon](https://gitlab.com/sat-metalab/splash/wikis/images/icon.jpg)
+![Icon](./images/icon.png)
 
 <a name="introduction"></a>
 Introduction
