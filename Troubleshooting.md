@@ -1,0 +1,37 @@
+This section lists a few best practices and gotchas regarding Splash and its calibration.
+
+-----------------------------------------------
+
+### Best practices
+
+- Splash is designed with real-world scale in mind: it is strongly advised to use the meter as the unit for the 3D models, to prevent issues with near or far clipping.
+- The basis used in Splash is so that the XY plane is horizontal, and the Z axis is vertical. The 3D models should be exported with this basis to prevent navigation issues while calibrating.
+- For performance reasons, it is strongly advised to use no more than one window for each graphic card. Each additional window implies some context switching, which degrades performances.
+
+
+-----------------------------------------------
+
+### Troubleshooting
+
+#### Installation
+
+- _Compilation fails although I have followed closely the build instructions_: the most obvious reason is that you did not install the OpenGL drivers for your graphic card. You can do it with the following commands:
+    - Nvidia graphic card:
+
+        ```bash
+        sudo apt install nvidia-cuda-toolkit
+        ```
+
+    - AMD or Intel card: 
+
+        ```bash
+        sudo apt-add-repository ppa:oibaf/graphics-drivers
+        sudo apt update
+        sudo apt install mesa
+        ``` 
+
+#### Usage
+
+- _I launch Splash and I cannot see any GUI_: the GUI is hidden by default, the shortcut to show it is __ctrl+Tab__. Note that if no specific GUI window has been set, the GUI will be accessible from the first window created.
+- _I cannot see any image on my 3D model_: for the image to be projected correctly, the 3D model needs to have some texture coordinates set (also known as UV coordinates). The texture coordinates can be added from the 3D modeling software you used to create the model (i.e. Blender).
+- _I can load images, but I get errors when I load videos_: be sure to change the media type to `video` before trying to load a video. This can be done in the Media panel.
