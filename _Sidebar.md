@@ -15,3 +15,5 @@
 [Blender export](./Blender_export)
 
 [Python scripting](./Python_scripting)
+
+[Best practices and troubleshooting](./Troubleshooting)
