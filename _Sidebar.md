@@ -12,8 +12,10 @@
 
 [Calibration](./Calibration)
 
+[Best practices and troubleshooting](./Troubleshooting)
+
 [Blender export](./Blender_export)
 
 [Python scripting](./Python_scripting)
 
-[Best practices and troubleshooting](./Troubleshooting)
+[Filter shader](./Filter_Shader)
