@@ -1,11 +1,4 @@
-*.swp
-Architecture
-Blender_export
-Calibration
-Configuration
-Gui
-Installation
-Home
-_Sidebar
-Walkthrough
-Python_scripting
+*
+!/
+!*.*
+.*
