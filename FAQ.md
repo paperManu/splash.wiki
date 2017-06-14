@@ -1,6 +1,10 @@
 This section lists a few best practices and gotchas regarding Splash and its calibration.
 
-__[Preferred codecs](#preferred_codecs")__
+__[Preferred codecs](#preferred_codecs)__
+
+__[Best practices](#best_practices)__
+
+__[Troubleshooting](#troubleshooting)__
 
 -----------------------------------------------
 
@@ -28,7 +32,7 @@ Splash has been built to handled very large video feeds, but not all video codec
 
 -----------------------------------------------
 
-<a name="Troubleshooting"></a>
+<a name="troubleshooting"></a>
 ## Troubleshooting
 
 ### Installation
