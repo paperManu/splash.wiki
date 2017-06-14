@@ -2,7 +2,7 @@
 
 [Installation](./Installation)
 
-[User interace](./User_Interface)
+[User interface](./User_Interface)
 
 [Best practices and troubleshooting](./FAQ)
 
