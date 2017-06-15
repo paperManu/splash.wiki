@@ -14,7 +14,7 @@ __[Software architecture](#software_architecture)__
 
 Since version 0.4.3, Splash has the ability to be scripted using Python. It allows for the same level of control as the GUI, meaning that all objects types can be modified, created and deleted, except for Scenes due to a current internal limitation. This can be used for adding any kind of control to Splash: a new GUI, a HTTP, Websocket or OSC server, some automation...
 
-There can be as many scripts as desired, and currently they have to be added manually to the configuration file. Inside a Scene configuration, add the following lines (see the [Configuration](./Configuration) page for more details on how to do this):
+There can be as many scripts as desired, and currently they have to be added manually to the configuration file. Inside a Scene configuration, add the following lines (see the [Configuration](#configuration_file_structure) section for more details on how to do this):
 
 ```
 "script" : {
@@ -335,7 +335,7 @@ As said earlier, Splash was made very modular to handle situations outside the s
 - *camera*: a virtual camera, corresponding to a given videoprojector. Its view is rendered in an offscreen buffer.
 - *window*: a window is meant to be outputted on a given video output. Usually it is linked to a specific camera.
 - *images*: image source, be it static or a video
-- *filter*: filters applied to images. The default filter gives standard control over the input, the user can specify his own GLSL shader (see [Filters](./Filters))
+- *filter*: filters applied to images. The default filter gives standard control over the input, the user can specify his own GLSL shader (see [Filters](#filter_shader))
 - *mesh*: a mesh (and its UV mapping) corresponding to the projection surface, described as vertices and uv coordinates.
 - *object*: utility class to specify which image will be mapped on which mesh.
 - *python*: controller based on a Python script.

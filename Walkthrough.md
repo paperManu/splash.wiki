@@ -3,7 +3,7 @@ Walkthrough
 
 This section shows two different ways of using Splash through two examples. The first one concentrate on how Splash was meant to be used, which is also the only approach where blending multiple projectors works. The second one shows an alternative usage involving the Blender addon to map an object in a more user-friendly manner, closer to what exists in softwares like MadMapper.
 
-All these examples rely on the Blender exporter, so you need to install [Blender](https://blender.org) as well as the [Splash addon](./Blender_export).
+All these examples rely on the Blender exporter, so you need to install [Blender](https://blender.org) as well as the [Splash addon](./User_Interface#blender_export).
 
 __[Single projector example](#single_projector)__
 
