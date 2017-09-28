@@ -27,6 +27,7 @@ This program is free software; you can redistribute it and/or modify it under th
 
 ### Authors
 * Emmanuel Durand ([Github](https://github.com/paperManu))([Website](https://emmanueldurand.net))
+* Jérémie Soria ([Github](https://github.com/eldaranne))
 
 ### Community
 Don't hesitate to report any issues with the [Github issue tracker](https://gitlab.com/sat-metalab/splash/issues), and share your thoughts and success on IRC, [channel ##splash on Freenode](http://webchat.freenode.net/?randomnick=1&channels=%23%23splash&uio=d4)!
