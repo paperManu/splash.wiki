@@ -25,6 +25,12 @@ There can be as many scripts as desired, and currently they have to be added man
 }
 ```
 
+A script can be also added when launching Splash, by specifying the script on the command line:
+
+```
+$ splash -P script.py config.json -- --pyArg1 value --pyArg2 ...
+```
+
 The script can define three different callbacks:
 - splash_init(): called once, initializes the script
 - splash_loop(): called at each frame
@@ -32,7 +38,9 @@ The script can define three different callbacks:
 
 Two examples are included with Splash sources, in the addons/python subdirectory: httpServer.py and repl.py. The second one is of particular interest as it creates a Python console which can be queried at runtime like any other Python console. A configuration example can be found in [data/repl.json](https://gitlab.com/sat-metalab/splash/blob/master/data/repl.json), which uses the scripts located in [addons/python/repl.py](https://gitlab.com/sat-metalab/splash/blob/master/addons/python/repl.py). Load it with Splash, and type the following command to have more information about the Python Splash API:
 
-    help(splash)
+```
+$ help(splash)
+```
 
 <a name="filter_shader"></a>
 ## Filter GLSL shader
