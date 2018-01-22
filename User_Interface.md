@@ -116,7 +116,7 @@ Once Splash is compiled, a Blender addon is packaged, ready for installation. Th
 - create a draft scene (textured objects + cameras) and export them as a Splash configuration file,
 - send in real-time, through shmdata, meshes and textures from Blender to Splash.
 
-To install it, open the Blender User Preferences window, select the "Add-ons" panel, then "Install from File...". Navigate to the ./addons/blender subdirectory of the Splash sources and choose "blenderSplash.zip". Now activate the addon which should appear in the "User" categorie. The addon is also available separately from the [Splash releases page](https://github.com/sat-metalab/splash/releases), along some Blender examples. It needs a recent version of Blender in order to work (2.72 or newer).
+To install it, open the Blender User Preferences window, select the "Add-ons" panel, then "Install from File...". Navigate to the ./build/addons/blender subdirectory of the Splash sources and choose "blenderSplash.zip". Now activate the addon which should appear in the "User" categorie. The addon is also available separately from the [Splash releases page](https://github.com/paperManu/splash/releases), along some Blender examples. It needs a recent version of Blender in order to work (2.72 or newer).
 
 This tool also needs the Python Shmdata module to be installed. By default, if compiled from sources, it will be installed in /usr/local/lib/python3/dist-packages, so you have to make sure that this directory is add in your PYTHONPATH environment variable. To add it, copy this line in your ~/.bash_profile file:
 
