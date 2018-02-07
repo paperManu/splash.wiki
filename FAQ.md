@@ -61,6 +61,17 @@ ffmpeg -i ${INPUT_FILE} -c:v hap -format hap -chunks 8 -c:a copy ${OUTPUT_FILE}
         sudo apt install mesa
         ``` 
 
+### Crash
+- _Splash closes at startup with the following message_:
+
+    ```bash
+    splash: pcm.c:2757: snd_pcm_area_copy: Assertion `src < dst || src >= dst + bytes' failed.
+    Aborted (core dumped)
+    ```
+
+  _Solution_:
+  This issue is related to a bug in Alsa / PulseAudio (see [this post](https://www.google.com/accounts/AccountChooser?Email=edurand@sat.qc.ca&continue=https://apps.google.com/user/hub)). It can be solved simply by updated your system.
+
 ### Usage
 
 - _I launch Splash and I cannot see any GUI_: the GUI is hidden by default, the shortcut to show it is __ctrl+Tab__. Note that if no specific GUI window has been set, the GUI will be accessible from the first window created.
