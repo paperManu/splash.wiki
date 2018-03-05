@@ -124,6 +124,8 @@ This tool also needs the Python Shmdata module to be installed. By default, if c
 PYTHONPATH='${PYTHONPATH}:/usr/local/lib/python3/dist-packages'
 ```
 
+Note also that you need to have the Numpy Python module to be installed.
+
 The addon adds a panel in the Tool shelf called "Splash", where you can activate the real-time sending of meshes (and choose its frequency). It is also possible to send textures through this panel, also they are not sent in real-time but once for each click.
 
 ![Blender realtime videomapping toolbox](./images/blender_video_mapping.jpeg)
@@ -138,6 +140,7 @@ To add a node, press Shift + A or use the tool shelf. Only the most useful objec
 - Window
 - Camera
 - Object
+- Probe
 - Mesh
 - Image, which also gives access to Syphon textures
 - Gui, which is a special Window dedicated to displaying the user interface. It has to be the first node linked to the first Scene of the configuration.
