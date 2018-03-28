@@ -37,9 +37,11 @@ Here, the `bufferSize` parameter of the `image_ffmpeg` type (which is responsibl
 <a name="python_scripting"></a>
 ## Python scripting
 
-Since version 0.4.3, Splash has the ability to be scripted using Python. It allows for the same level of control as the GUI, meaning that all objects types can be modified, created and deleted, except for Scenes due to a current internal limitation. This can be used for adding any kind of control to Splash: a new GUI, a HTTP, Websocket or OSC server, some automation...
+Splash has the ability to be scripted using Python. It allows for the same level of control as the GUI, meaning that all objects types can be modified, created and deleted, except for Scenes due to a current internal limitation. This can be used for adding any kind of control to Splash: a new GUI, a HTTP, Websocket or OSC server, some automation...
 
-There can be as many scripts as desired, and currently they have to be added manually to the configuration file. Inside a Scene configuration, add the following lines (see the [Configuration](#configuration_file_structure) section for more details on how to do this):
+There can be as many scripts as desired. There are two options to add a script to a configuration: in the configuration file, or from the command line.
+
+Inside a Scene configuration, add the following lines (see the [Configuration](#configuration_file_structure) section for more details on how to do this):
 
 ```
 "script" : {
@@ -48,7 +50,7 @@ There can be as many scripts as desired, and currently they have to be added man
 }
 ```
 
-A script can be also added when launching Splash, by specifying the script on the command line:
+Alternatively, to add a script from the command line:
 
 ```
 $ splash -P script.py config.json -- --pyArg1 value --pyArg2 ...
@@ -63,6 +65,24 @@ Two examples are included with Splash sources, in the addons/python subdirectory
 
 ```
 $ help(splash)
+```
+
+### Attributes callbacks
+
+It is possible to set callbacks on Splash objects attributes, which are called whenever the value of this attribute is changed. This is done through two methods: `splash.register_attribute_callback` and `splash.unregister_attribute_callback`. The following script gives a glimpse at how to use them:
+
+```python
+def callback(object, attribute):
+    print("Modified attribute {} of object {}".format(attribute, object))
+
+# Set the callback and get its id, for the attribute "flip" of object "image"
+attribute_id = splash.register_attribute_callback("image", "flip", callback)
+
+# Modify the "flip" attribute of the "image" object. You should see the following:
+# Modified attribute flip of object image
+
+# Unregister the attribute
+splash.unregister_attribute_callback(attribute_id)
 ```
 
 <a name="filter_shader"></a>
