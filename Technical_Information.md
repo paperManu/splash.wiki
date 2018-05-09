@@ -3,11 +3,13 @@ Technical information
 
 __[Default values file](#default_values)__
 
-__[Python scripting](#python_scripting)__
-
 __[Filter shader](#filter_shader)__
 
 __[Master clock](#master_clock)__
+
+__[Video overlay](#video_overlay)__
+
+__[Python scripting](#python_scripting)__
 
 __[Configuration file structure](#configuration_file_structure)__
 
@@ -35,6 +37,19 @@ In this example, the configuration file should be located in `${HOME}/.config/sp
 ```
 
 Here, the `bufferSize` parameter of the `image_ffmpeg` type (which is responsible for reading videos) is set to 4096MB by default, overriding the hardcoded value of 512MB. Note that the object type may differ from the type shown in the GUI, please refer to the [documentation](#software_architecture) to find the correct type.
+
+<a name="video_overlay"></a>
+## Video overlay
+
+Objects can have multiple images (or videos) linked to them. As of yet there is no blending options, but if the second image has an alpha channel it will be used as a mask to merge the two sources. The alpha channel of the first image is completely discarded.
+
+For still images, it is advised to use the PNG file format. For videos the Hap Alpha codec is the best choice, converted from a sequence of PNG files with transparency. See the [FAQ](./FAQ) for information about how to convert from a PNG sequence to a Hap video file.
+
+To connect an additional image to an object, on the GUI control panel:
+
+* create a new image / image_ffmpeg / image_shmdata
+* select the file to play by setting its path in the image attributes
+* shift+click on the target object to link the image to it
 
 <a name="python_scripting"></a>
 ## Python scripting
