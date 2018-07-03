@@ -6,13 +6,13 @@ Splash relies on a few libraries to get the job done. These libraries are:
 
 Splash relies on a few libraries to get the job done. These libraries are:
 
-- [OpenGL](http://opengl.org), which should be installed by the graphic driver,
-- [libshmdata](http://gitlab.com/sat-metalab/shmdata) to read video flows from a shared memory,
-- [GSL](http://gnu.org/software/gsl) (GNU Scientific Library) to compute calibration,
-- [ZMQ](http://zeromq.org) to communicate between the various process involved in a Splash session,
-- [portaudio](http://portaudio.com/) to read and output audio,
-- [Python](https://python.org) for scripting capabilities,
 - [GPhoto](http://gphoto.sourceforge.net/) to use a camera for color calibration.
+- [GSL](http://gnu.org/software/gsl) (GNU Scientific Library) to compute calibration,
+- [Portaudio](http://portaudio.com/) to read and output audio,
+- [OpenCV](https://opencv.org) to handle HDRi creation and various other image processing
+- [OpenGL](http://opengl.org), which should be installed by the graphic driver,
+- [Python](https://python.org) for scripting capabilities,
+- [Shmdata](http://gitlab.com/sat-metalab/shmdata) to read video flows from a shared memory,
 
 A few more libraries are used as submodules in the git repository:
 
