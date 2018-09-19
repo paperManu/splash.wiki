@@ -32,10 +32,10 @@ This program is free software; you can redistribute it and/or modify it under th
 * Jérémie Soria ([Github](https://github.com/eldaranne))
 
 ### Community
-Don't hesitate to report any issues with the [Github issue tracker](https://gitlab.com/sat-metalab/splash/issues), and share your thoughts and success on IRC, [channel ##splash on Freenode](http://webchat.freenode.net/?randomnick=1&channels=%23%23splash&uio=d4)!
+Don't hesitate to report any issues with the [Gitlab issue tracker](https://gitlab.com/sat-metalab/splash/issues), and share your thoughts and success on IRC, [channel ##splash on Freenode](http://webchat.freenode.net/?randomnick=1&channels=%23%23splash&uio=d4)!
 
 ### Projet URL
-This project can be found either on the [SAT Metalab repository](https://gitlab.com/sat-metalab/splash) or on [Github](https://github.com/sat-metalab/splash).
+This project can be found either on the [SAT Metalab repository](https://gitlab.com/sat-metalab/splash) or on [Gitlab](https://github.com/sat-metalab/splash).
 
 ### Sponsors
 This project is made possible thanks to the [Society for Arts and Technologies](http://www.sat.qc.ca) (also known as SAT).
