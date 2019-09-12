@@ -1,13 +1,15 @@
 Walkthrough
 -----------
 
-This section shows two different ways of using Splash through two examples. The first one concentrate on how Splash was meant to be used, which is also the only approach where blending multiple projectors works. The second one shows an alternative usage involving the Blender addon to map an object in a more user-friendly manner, closer to what exists in softwares like MadMapper.
+This section shows different ways of using Splash through four examples. The two first examples concentrate on how Splash was meant to be used, which is also the only approach where blending multiple projectors works. The third example illustrate the use of a virtual probe to convert from a cubemap projection to a spherical projection. Laslty, we show an alternative usage involving the Blender addon to map an object in a more user-friendly manner, closer to what exists in softwares like MadMapper.
 
 All these examples rely on the Blender exporter, so you need to install [Blender](https://blender.org) as well as the [Splash addon](./User_Interface#blender_export).
 
 __[Single projector example](#single_projector)__
 
 __[Multi-projector example](#multi_projector)__
+
+__[Virtual probe example](#virtual_probe)__
 
 __[Shape placement example](#shape_placement)__
 
@@ -234,6 +236,53 @@ The final step is to replace the static texture used previously with a film. Sti
 
 -------------------------------------------
 
+<a name="virtual_probe"></a>
+Virtual probe example
+-----------------------
+This example illustrates how to use a virtual probe. It supports spherical mapping and equirectangular mapping. It is a useful feature when the input source is incompatible with the projection surface. We will demonstrate, in the following example, how it can be used to create a spherical or equirectangular projection from a cubemap. Below is the cubemap image that will be displayed in the dome.
+
+![Probe cubemap image](./images/probe_image_cubemap.png)
+As with the previous example, the pipeline is as follows:
+
+- create a low definition 3D model of the projection surface, used for calibration,
+- export from Blender a draft configuration file,
+- open the file in Splash, calibrate the video-projectors using the color-map,
+- create a high definition 3D model of the projection surface, used for projection,
+- replace the low definition 3D model with the high definition one,
+- In the Blender configuration file, replace the Image by the probe setup
+- load the cubemap image to the projection surface
+
+Since the workflow repeats the same steps as the previous example, this example will continue where the previous demonstration left off, that is, after loading the high definition mesh into Splash. Save this configuration with Ctrl + s.
+
+### Create a 3D model of the cubemap and update the Node tree
+We will start from the previous Blender configuration file. The Image node is now replaced by a Probe node. An Object node is connected to the probe. This object receives as input an Image node (this image is rendered under a cubemap projection) and a Mesh node associated to a cube mesh. Below is the final node tree:
+
+![Probe Blender tree](./images/probe_blender_node_view_box.png)
+
+Notice that the probe projection is set to spherical and the render width and height is 2048x2048 in our case. The cubemap object node has back culling since we are "virtually" projecting inside a cube.
+Attention must be taken when generating the cube uvs. The texture coordinate must be coherent with the received image cubemap. If necessary, reorder/scale Blender's "UV island".
+
+![Probe Blender uvs](./images/probe_uvs_cube.png)
+
+Splash configuration can be exported via the "Export configuration" button of the World node. The 3D models must be exported as well. Make sure to save this configuration file with a different name than the calibrated configuration file from the previous example.
+
+### Load the new configuration in Splash
+Load the configuration file from the command line:
+
+``` bash
+splash probe_config.json
+```
+
+Two windows will appear, one borderless and another one which will show the GUI when pressing Ctrl + Tab. The cameras of this configuration files are not calibrated. We will copy the cameras positions and orientations from the previous example. Under the 'General Commands' panel, there is a field, 'Configuration file', where you can select a new configuration file by clicking on the three dots. Selectthe calibrated configuration file and click on copy.
+
+![Probe copy configuration](./images/probe_copy_config.png)
+
+The cameras parameters, as well as the warp if any, are now transferred to the current configuration file (probe_config.json). The setup is now completed. You should see an image with spherical mapping.
+
+![Probe Sphere Mapping](./images/probe_calibrated_blending.png)
+
+-------------------------------------------
+
 <a name="shape_placement"></a>
 Shape placement example
 -----------------------
@@ -244,7 +293,7 @@ This example shows an alternative use of Splash, sideways from its original targ
 - use Blender to create and update polygons in Splash in real-time,
 - adapt the UV mapping of these polygons to match the selected video.
 
-![The target](./images/tutorial_shapes/target.jpg) 
+![The target](./images/tutorial_shapes/target.jpg)
 
 ### Create and export a configuration file from Blender
 Let's say that placing the video-projector is up to the user, and start with the export from Blender. Our goal here is to create a very simple scene which will roughly match the real installation. Once Blender is started, you can delete the light from the default startup scene. Place the camera along the Y axis and make of look toward this same axis. You should get a scene looking like this, from a top-down view:
@@ -279,7 +328,7 @@ Here is the decisive moment. Back in Blender, select the cube and enter Edit mod
 
 ![The polygons](./images/tutorial_shapes/target_with_polys.jpg)
 
-Once the polygons are in place, we have to create the texture coordinates, the easy way being by selecting all the vertices, pressing 'U' and chosing "Unwrap". The result will show up immediately in Splash, and can be tuned to better match the input video. 
+Once the polygons are in place, we have to create the texture coordinates, the easy way being by selecting all the vertices, pressing 'U' and chosing "Unwrap". The result will show up immediately in Splash, and can be tuned to better match the input video.
 
 ![Blender polygons](./images/tutorial_shapes/blender_polys.png)
 
