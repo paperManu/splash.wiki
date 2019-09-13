@@ -1,7 +1,7 @@
 Walkthrough
 -----------
 
-This section shows different ways of using Splash through four examples. The two first examples concentrate on how Splash was meant to be used, which is also the only approach where blending multiple projectors works. The third example illustrate the use of a virtual probe to convert from a cubemap projection to a spherical projection. Laslty, we show an alternative usage involving the Blender addon to map an object in a more user-friendly manner, closer to what exists in softwares like MadMapper.
+This section shows different ways of using Splash through four examples. The two first examples concentrate on how Splash was meant to be used, which is also the only approach where blending multiple projectors works. The third example illustrates the use of a virtual probe to convert from a cubemap projection to a spherical projection. Laslty, we show an alternative usage involving the Blender addon to map an object in a more user-friendly manner, closer to what exists in softwares like MadMapper.
 
 All these examples rely on the Blender exporter, so you need to install [Blender](https://blender.org) as well as the [Splash addon](./User_Interface#blender_export).
 
@@ -242,6 +242,7 @@ Virtual probe example
 This example illustrates how to use a virtual probe. It supports spherical mapping and equirectangular mapping. It is a useful feature when the input source is incompatible with the projection surface. We will demonstrate, in the following example, how it can be used to create a spherical or equirectangular projection from a cubemap. Below is the cubemap image that will be displayed in the dome.
 
 ![Probe cubemap image](./images/probe_image_cubemap.png)
+
 As with the previous example, the pipeline is as follows:
 
 - create a low definition 3D model of the projection surface, used for calibration,
@@ -273,7 +274,7 @@ Load the configuration file from the command line:
 splash probe_config.json
 ```
 
-Two windows will appear, one borderless and another one which will show the GUI when pressing Ctrl + Tab. The cameras of this configuration files are not calibrated. We will copy the cameras positions and orientations from the previous example. Under the 'General Commands' panel, there is a field, 'Configuration file', where you can select a new configuration file by clicking on the three dots. Selectthe calibrated configuration file and click on copy.
+Two windows will appear, one borderless and another one which will show the GUI when pressing Ctrl + Tab. The cameras of this configuration files are not calibrated. We will copy the cameras positions and orientations from the previous example. Under the 'General Commands' panel, there is a field, 'Configuration file', where you can select a new configuration file by clicking on the three dots. Select the calibrated configuration file and click on copy.
 
 ![Probe copy configuration](./images/probe_copy_config.png)
 
