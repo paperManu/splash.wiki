@@ -36,13 +36,25 @@ By default Splash is built and linked against the libraries included as submodul
 
 ### Compilation and installation
 
-#### Linux
+##### Packages
 
-The current release of Splash has currently only been compiled and tested on Ubuntu (version 16.04) and higher. The easy way to install it is to get the Debian archive from the [release page](https://github.com/paperManu/splash/releases), and install it with :
+The easiest way to install and test Splash is by using the [Flatpak](https://flatpak.org) archive, which is compatible with most Linux distributions. It can be downloaded from the [tags page](https://gitlab.com/sat-metalab/splash/tags), and installed as follows on Ubuntu:
+
+```bash
+sudo apt install flatpak
+sudo flatpak install flathub org.freedesktop.Platform//1.6
+sudo flatpak install splash.flatpak
+```
+
+Splash should now be available from your application menu (this may require to logout / log back in). A known limitation of the Flatpak package is that it has no access to Jack, and cannot use multiple GPUs.
+
+The current release of Splash is also packaged for Ubuntu (version 18.04) and derived. This is done through a Debian archive available on the [tags page](https://gitlab.com/sat-metalab/splash/tags), and install it with :
 
 ```bash
 sudo apt install <download path>/splash-<version>-Linux.deb
 ```
+
+#### Linux
 
 You can also compile Splash by hand, especially if you are curious about its internals or want to tinker with the code (or even, who knows, contribute!). Note that although what follows compiles the develop branch, it is more likely to contain bugs alongside new features / optimizations so if you experience crash you can try with the master branch.
 
@@ -53,7 +65,7 @@ The packages necessary to compile Splash are the following:
 sudo apt install build-essential git-core cmake libxrandr-dev libxi-dev \
     mesa-common-dev libgsl0-dev libatlas3-base libgphoto2-dev libz-dev \
     libxinerama-dev libxcursor-dev python3-dev yasm portaudio19-dev \
-    python3-numpy libopencv-dev
+    python3-numpy libopencv-dev gcc-8 g++-8 libjsoncpp-dev
 
 # Non mandatory libraries needed to link against system libraries only
 sudo apt install libglfw3-dev libglm-dev libavcodec-dev libavformat-dev \
@@ -63,7 +75,7 @@ sudo apt install libglfw3-dev libglm-dev libavcodec-dev libavformat-dev \
 - Archlinux (not well maintained, please signal any issue):
 
 ```bash
-pacman -Sy git cmake make gcc yasm pkgconfig libxi libxinerama libxrandr libxcursor
+pacman -Sy git cmake make gcc yasm pkgconfig libxi libxinerama libxrandr libxcursor libjsoncpp
 pacman -Sy mesa glm gsl libgphoto2 python3 portaudio zip zlib
 ```
 
@@ -75,7 +87,7 @@ cd splash
 git submodule update --init
 ./make_deps.sh
 mkdir -p build && cd build
-cmake ..
+CC=gcc-8 CXX=g++-8 cmake ..
 make && sudo make install
 ```
 
@@ -112,6 +124,6 @@ sudo adduser $USER syslog
 
 Then log out and log back in.
 
-If you want to specify some defaults values for the objects, you can set the environment variable SPLASH_DEFAULTS with the path to a file defining default values for given types. An example of such a file can be found in [data/splashrc](data/splashrc)
+If you want to specify some defaults values for the objects, you can set the environment variable SPLASH_DEFAULTS with the path to a file defining default values for given types. An example of such a file can be found in [data/config/splashrc](data/config/splashrc)
 
-And that's it, you can move on the the [Walkthrough](./Walkthrough) page.
+And that's it, you can move on the the [Walkthrough](https://gitlab.com/sat-metalab/splash/wikis/Walkthrough) page.
