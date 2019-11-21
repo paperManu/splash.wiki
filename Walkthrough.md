@@ -51,7 +51,7 @@ Now is the time to run Splash with our newly created configuration file. To do s
 splash configuration.json
 ```
 
-Two windows will appear. One is the window you set up previously, appearing on the video-projector and displaying the box, though not calibrated at all. The other window appears blank, but a simple Ctrl + Tab on it will show the GUI, which will be helpful to go forward. You can navigate through the GUI, the important panel being 'Cameras'. Open it, and select the camera we set up in Blender (which is subtly named 'Camera'). What is displayed in the 3D view is now exactly what is projected through the video-projector (well, except for the scale).
+Two windows will appear. One is the window you set up previously, appearing on the video-projector and displaying the box, though not calibrated at all. The other window appears blank, but a simple Ctrl + Tab on it will show the GUI, which will be helpful to go forward. You can navigate through the GUI, the important tabulation being 'Cameras'. Open it, and select the camera we set up in Blender (which is subtly named 'Camera'). What is displayed in the 3D view is now exactly what is projected through the video-projector (well, except for the scale).
 
 Now press Ctrl + W: this switches the view to wireframe. Now we will set seven calibration points. This goes as follows, everything being done inside the GUI view:
 
@@ -71,7 +71,7 @@ Switch back to textured view with Ctrl + T, and save the result with Ctrl + S. T
 
 
 ### Add some video to play
-The final step is to replace the static texture used previously with a film. Still in Splash, go to the Media panel. There you have a list of the inputs of your configuration and you can modify them. Select the only object in the list, that change its type from "image" to "video". Next, update the "file" attribute with the full path to a video file.
+The final step is to replace the static texture used previously with a film. Still in Splash, go to the Medias tabulation. There you have a list of the inputs of your configuration and you can modify them. Select the only object in the list, that change its type from "image" to "video". Next, update the "file" attribute with the full path to a video file.
 
 And that's it, you should now see the video playing onto the object, according to the UV coordinates created in Blender. Here I set the same coordinates for all faces of the cube, so that the same video is mapped on each one of them.
 
@@ -138,7 +138,7 @@ Two windows will appear. One is the GUI and shows up on the monitor, the other w
 
 #### General information about calibration
 
-Select the GUI window and press Ctrl+Tab: the GUI shows up! You can find additional information about the GUI in the [GUI](./Gui) page. The important panel for now is named 'Cameras'. Open it by clicking on it. From this panel you can select any of the cameras defined earlier in Blender. Note that when a camera is selected, it is highlighted by an orange seam, so as to help seeing to which video-projector this camera's output is sent. By default the first camera from the list is selected, which is kind of an overview camera and is not sent anywhere. You have to go back to selecting this camera to disable any highlighting of the other cameras.
+Select the GUI window and press Ctrl+Tab: the GUI shows up! You can find additional information about the GUI in the [GUI](./Gui) page. The important tabulation for now is named 'Cameras'. Open it by clicking on it. From this tabulation you can select any of the cameras defined earlier in Blender. Note that when a camera is selected, it is highlighted by an orange seam, so as to help seeing to which video-projector this camera's output is sent. By default the first camera from the list is selected, which is kind of an overview camera and is not sent anywhere. You have to go back to selecting this camera to disable any highlighting of the other cameras.
 
 Once you have selected a camera, you can move the point of view with the following actions:
 
@@ -175,7 +175,7 @@ Back to calibrating the first camera. Using the workflow described earlier, cali
 
 ![First projector calibrated](./images/semidome_first_proj_calibrated.jpg)
 
-Now for the second camera, we need to calibrate it so that its related projection matches the one of the first camera. This is where the calibration texture becomes useful. Switch to textured mode (Ctrl+T), then select in the Cameras panel the second camera.
+Now for the second camera, we need to calibrate it so that its related projection matches the one of the first camera. This is where the calibration texture becomes useful. Switch to textured mode (Ctrl+T), then select in the Cameras tabulation the second camera.
 To make things clearer, deactivate the third camera by Ctrl + left clicking on it in the camera list.
 
 In the camera view, move the camera around (right click, alone or with shift or ctrl pressed), and make it match the projection of the first camera (roughly). Switch back and forth between textured and wireframe mode to determine the correspondance between both cameras. Once you found a vertex displayed by both of them, select and calibrate it. From there, go on calibrating at least 5 other points.
@@ -208,7 +208,7 @@ Then browse to the directory where the `configuration.json` has been exported, a
 
 ![Blender configuration export panel](./images/blender_configuration_export.png)
 
-Go back to Splash. In the Mesh panel, open the 'mesh' subpanel, then set the source obj file to the newly exported file (either by manually typing the path, or by selecting it with the '...' button). Save the configuration by pressing Ctrl+S.
+Go back to Splash. In the Meshes tabulation, open the 'mesh' object, then set the source obj file to the newly exported file (either by manually typing the path, or by selecting it with the '...' button). Save the configuration by pressing Ctrl+S.
 
 ### Calibration, second round
 
@@ -219,7 +219,7 @@ We can now fine-tune the calibration. Replacing the calibration model with the h
 - if some areas of a projection has no calibration point, add at least one there.
 - try to keep the distance between the vertices and their associated cross as small as possible. The larger the distance, the worst the calibration is from a geometric point of view.
 
-If you have the feeling that this is as far as you can go, this is the time to use some warping. This is usually the case with projection surfaces which are far from perfect, like inflattable domes and such. The warping abilities of Splash can be found in the Warp panel, and work as follows:
+If you have the feeling that this is as far as you can go, this is the time to use some warping. This is usually the case with projection surfaces which are far from perfect, like inflattable domes and such. The warping abilities of Splash can be found in the Warps tabulation, and work as follows:
 
 - select a camera: a lattice appears on it, each intersection being a point which can be moved,
 - select a point of the lattice, and move it with the mouse or the arrow keys: the view is altered accordingly,
@@ -227,12 +227,12 @@ If you have the feeling that this is as far as you can go, this is the time to u
 
 ![High definition dome, not blended](./images/semidome_wireframe_no_blending.jpg)
 
-Lastly, when the calibration seems correct, we can activate the blending of the video-projectors. This is the easy part: press Ctrl+B (or click on the 'Compute blending map' button in the 'General commands' panel). Also, don't forget to go back to textured mode with Ctrl+T.
+Lastly, when the calibration seems correct, we can activate the blending of the video-projectors. This is the easy part: press Ctrl+B (or click on the 'Compute blending map' button in the 'Main' tabulation). Also, don't forget to go back to textured mode with Ctrl+T.
 
 ![High definition dome, blended](./images/semidome_wireframe_blended.jpg)
 
 ### Load some video contents
-The final step is to replace the static texture used previously with a film. Still in Splash, go to the Media panel. There you have a list of the inputs of your configuration and you can modify them. Select the only object in the list, that change its type from "image" to "video". Next, update the "file" attribute with the full path to a video file.
+The final step is to replace the static texture used previously with a film. Still in Splash, go to the Medias tabulation. There you have a list of the inputs of your configuration and you can modify them. Select the only object in the list, that change its type from "image" to "video". Next, update the "file" attribute with the full path to a video file.
 
 -------------------------------------------
 
@@ -274,7 +274,7 @@ Load the configuration file from the command line:
 splash probe_config.json
 ```
 
-Two windows will appear, one borderless and another one which will show the GUI when pressing Ctrl + Tab. The cameras of this configuration files are not calibrated. We will copy the cameras positions and orientations from the previous example. Under the 'General Commands' panel, there is a field, 'Configuration file', where you can select a new configuration file by clicking on the three dots. Select the calibrated configuration file and click on copy.
+Two windows will appear, one borderless and another one which will show the GUI when pressing Ctrl + Tab. The cameras of this configuration files are not calibrated. We will copy the cameras positions and orientations from the previous example. In the File menu, select 'Copy calibration from configuration', then select the file from which to copy the configuration.
 
 ![Probe copy configuration](./images/probe_copy_config.png)
 
