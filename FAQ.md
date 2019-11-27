@@ -6,6 +6,8 @@ __[Best practices](#best_practices)__
 
 __[Default values file](#default_values)__
 
+__[Automatic calibration](#automatic_calibration)__
+
 __[Filter shader](#filter_shader)__
 
 __[Master clock](#master_clock)__
@@ -76,6 +78,14 @@ In this example, the configuration file should be located in `${HOME}/.config/sp
 Here, the `bufferSize` parameter of the `image_ffmpeg` type (which is responsible for reading videos) is set to 4096MB by default, overriding the hardcoded value of 512MB. Note that the object type may differ from the type shown in the GUI, please refer to the [documentation](#software_architecture) to find the correct type.
 
 
+-----------------------------------------------
+
+<a name="preferred_codecs"></a>
+## Preferred codecs
+
+
+-----------------------------------------------
+
 <a name="filter_shader"></a>
 ## Filter GLSL shader
 
@@ -89,6 +99,8 @@ Things to know:
     * texture size: _tex0_size, _tex1_size, ...
     * time since epoch: _time
 
+
+-----------------------------------------------
 
 <a name="master_clock"></a>
 ## Master clock
@@ -137,6 +149,8 @@ killall jackd
 ```
 
 
+-----------------------------------------------
+
 <a name="video_overlay"></a>
 ## Video overlay
 
@@ -150,10 +164,16 @@ To connect an additional image to an object, on the GUI control panel:
 * select the file to play by setting its path in the image attributes
 * shift+click on the target object to link the image to it
 
+
+-----------------------------------------------
+
 <a name="v4l2loopback"></a>
 ## Piping video through v4l2loopback or shmdata
 
 It may happen that the capture card does not comply with the Video4Linux2 API. For example, Blackmagic distributes proprietary drivers with their capture card. As such they are not compatible with Splash out of the box, but it is still possible to use them. The trick is to transmit the data through [v4l2loopback](https://github.com/umlaeute/v4l2loopback) or [shmdata](https://gitlab.com/sat-metalab/shmdata), and read the capture card from [FFmpeg](https://ffmpeg.org) or [GStreamer](https://gstreamer.freedesktop.org/).
+
+
+-----------------------------------------------
 
 ### Piping through v4l2loopback
 
@@ -178,6 +198,9 @@ gst-launch-1.0 -v decklinkvideosrc ! v4l2sink device=/dev/video0
 
 Then in Splash you can create a V4L2 media and grab the feed from the `/dev/video0` device
 
+
+-----------------------------------------------
+
 ### Piping through shmdata
 
 Shmdata is a library which gives abilities similar to Syphon on OSX, but more general as it can carry any kind of data. First you have to make sure that it is installed on your system and that Splash has been compiled against it. Grab it [here](https://gitlab.com/sat-metalab/shmdata) and follow the [readme](https://gitlab.com/sat-metalab/tree/master/README.md) to compile and install it. Then recompile and install Splash as described on the [Installation](./Installation) page.
@@ -193,6 +216,9 @@ gst-launch-1.0 -v decklinkvideosrc ! shmdatasink socket-path=/tmp/gst-feed
 ```
 
 Then in Splash you can create a 'video through shared memory' object and set `/tmp/gst-feed` as the filed path. The video feed should display instantaneously.
+
+
+-----------------------------------------------
 
 <a name="python_scripting"></a>
 ## Python scripting
@@ -215,6 +241,9 @@ Two examples are included with Splash sources, in the addons/python subdirectory
 ```python
 help(splash)
 ```
+
+
+-----------------------------------------------
 
 ### Attributes callbacks
 
@@ -256,6 +285,17 @@ splash.unregister_attribute_callback(attribute_id)
         sudo apt update
         sudo apt install mesa
         ``` 
+
+- _Blender addon returns an error on activation_: if the error is related to the `multiarray` class of `numpy`, the issue is due to a discrepancy between the installed `numpy` module and the version of the Python interpreter bundled in Blender. A way to fix it is to install `numpy` for the correct Python version in the user space.
+
+    For example if Blender has been linked against Python 3.7 (which is the case when writing these lines), on Ubuntu:
+
+    ```bash
+    sudo apt install python3.7
+    python3.7 -m pip --user numpy
+    ```
+
+    You should now be able to activate the addon correctly.
 
 ### Crash
 - _Splash closes at startup with the following message_:
