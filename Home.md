@@ -3,6 +3,7 @@ Splash
 
 ![Icon](./images/icon.png)
 
+[![GPLv3 license](https://img.shields.io/badge/License-GPLv3-blue.svg)](http://perso.crans.org/besson/LICENSE.html)
 [![pipeline status](https://gitlab.com/sat-metalab/splash/badges/master/pipeline.svg)](https://gitlab.com/sat-metalab/splash/commits/develop)
 [![coverage report](https://gitlab.com/sat-metalab/splash/badges/develop/coverage.svg)](https://gitlab.com/sat-metalab/splash/commits/develop)
 
