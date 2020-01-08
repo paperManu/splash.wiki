@@ -1,7 +1,7 @@
 Installation
-------------
+============
 
-### Dependencies
+## Dependencies
 Splash relies on a few libraries to get the job done. The mandatory libraries are:
 
 - External dependencies:
@@ -34,9 +34,9 @@ Also, the [Roboto](https://www.fontsquirrel.com/fonts/roboto) font is used and d
 
 By default Splash is built and linked against the libraries included as submodules, but it is possible to force it to use the libraries installed on the system. This is described in the next section.
 
-### Compilation and installation
+## Compilation and installation
 
-##### Packages
+### Packages
 
 The easiest way to install and test Splash is by using the [Flatpak](https://flatpak.org) archive, which is compatible with most Linux distributions. It can be downloaded from the [tags page](https://gitlab.com/sat-metalab/splash/tags), and installed as follows on Ubuntu:
 
@@ -54,7 +54,7 @@ The current release of Splash is also packaged for Ubuntu (version 18.04) and de
 sudo apt install <download path>/splash-<version>-Linux.deb
 ```
 
-#### Linux
+### Linux
 
 You can also compile Splash by hand, especially if you are curious about its internals or want to tinker with the code (or even, who knows, contribute!). Note that although what follows compiles the develop branch, it is more likely to contain bugs alongside new features / optimizations so if you experience crash you can try with the master branch.
 
@@ -124,6 +124,6 @@ sudo adduser $USER syslog
 
 Then log out and log back in.
 
-If you want to specify some defaults values for the objects, you can set the environment variable SPLASH_DEFAULTS with the path to a file defining default values for given types. An example of such a file can be found in [data/config/splashrc](data/config/splashrc)
+If you want to specify some defaults values for the objects, you can set the environment variable SPLASH_DEFAULTS with the path to a file defining default values for given types. An example of such a file can be found in [data/config/splashrc](https://gitlab.com/sat-metalab/splash/tree/master/data/config/splashrc)
 
-And that's it, you can move on the the [Walkthrough](https://gitlab.com/sat-metalab/splash/wikis/Walkthrough) page.
+And that's it, you can move on the the [Walkthrough](../Walkthrough) page.

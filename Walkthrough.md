@@ -1,23 +1,14 @@
 Walkthrough
------------
+===========
 
 This section shows different ways of using Splash through four examples. The two first examples concentrate on how Splash was meant to be used, which is also the only approach where blending multiple projectors works. The third example illustrates the use of a virtual probe to convert from a cubemap projection to a spherical projection. Laslty, we show an alternative usage involving the Blender addon to map an object in a more user-friendly manner, closer to what exists in softwares like MadMapper.
 
 All these examples rely on the Blender exporter, so you need to install [Blender](https://blender.org) as well as the [Splash addon](./User_Interface#blender_export).
 
-__[Single projector example](#single_projector)__
-
-__[Multi-projector example](#multi_projector)__
-
-__[Virtual probe example](#virtual_probe)__
-
-__[Shape placement example](#shape_placement)__
-
 -------------------------------------------
 
-<a name="single_projector"></a>
-Single projector example
-------------------------
+## Single projector example
+
 This example shows how to project onto a known object for which we have a 3D model. The workflow is as follows:
 - create a 3D model of the object which will serve as a projection surface,
 - export from Blender a draft configuration file,
@@ -81,9 +72,8 @@ There is a lot more to it, as with this method you can calibrate multiple projec
 
 -------------------------------------------
 
-<a name="multi_projector"></a>
-Multi-projector example
------------------------
+## Multi-projector example
+
 This example explains step by step how to calibrate multiple projectors on a relatively simple surface. The projection surface is a tilted dome, projected onto with three video-projectors. The workflow is as follows:
 - create a low definition 3D model of the projection surface, used for calibration,
 - export from Blender a draft configuration file,
@@ -236,9 +226,8 @@ The final step is to replace the static texture used previously with a film. Sti
 
 -------------------------------------------
 
-<a name="virtual_probe"></a>
-Virtual probe example
------------------------
+## Virtual probe example
+
 This example illustrates how to use a virtual probe. It supports spherical mapping and equirectangular mapping. It is a useful feature when the input source is incompatible with the projection surface. We will demonstrate, in the following example, how it can be used to create a spherical or equirectangular projection from a cubemap. Below is the cubemap image that will be displayed in the dome.
 
 ![Probe cubemap image](./images/probe_image_cubemap.png)
@@ -284,9 +273,8 @@ The cameras parameters, as well as the warp if any, are now transferred to the c
 
 -------------------------------------------
 
-<a name="shape_placement"></a>
-Shape placement example
------------------------
+## Shape placement example
+
 This example shows an alternative use of Splash, sideways from its original target usage and closer to what can be found in most single projector video-mapping softwares. The idea is to place polygons on a real object directly on the projection, which implies that there is no need to create a precise 3D model of the objets. The downside is that this approach can not handle automatic blending when using multiple projectors. The workflow is as follows:
 - place the video-projector so that all the target objects are inside its cone of projection,
 - export from Blender a configuration file,

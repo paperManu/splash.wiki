@@ -1,15 +1,14 @@
 Splash
-------
+======
 
 ![Icon](./images/icon.png)
 
 <a name="introduction"></a>
-Introduction
-------------
+## Introduction
 
 **TL;DR**: go to [Installation](./Installation) to setup Splash, and then to [Walkthrough](./Walkthrough) to have an overview of how to use it.
 
-### About
+## About
 Splash is a free (as in GPL) modular mapping software. Provided that the user creates a 3D model with UV mapping of the projection surface, Splash will take care of calibrating the videoprojectors (intrinsic and extrinsic parameters, blending and color), and feed them with the input video sources. Splash can handle multiple inputs, mapped on multiple 3D models, and has been tested with up to eight outputs on two graphic cards. It currently runs on a single computer but support for multiple computers is planned.
 
 ![Splash in a 20 meters fulldome](./images/splash_sato.jpg)
@@ -24,19 +23,11 @@ Splash can read videos from various sources amoung which video files (most commo
 - automatic calibration of the blending between projections,
 - experimental automatic colorimetric calibration (with a gPhoto compatible camera)
 
-### License
-This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version.
-
-### Authors
-* Emmanuel Durand ([Github](https://github.com/paperManu))([Website](https://emmanueldurand.net))
-* Jérémie Soria ([Github](https://github.com/eldaranne))
-
-### Community
+## Community
 Don't hesitate to report any issues with the [Gitlab issue tracker](https://gitlab.com/sat-metalab/splash/issues), and share your thoughts and success on IRC, [channel ##splash on Freenode](http://webchat.freenode.net/?randomnick=1&channels=%23%23splash&uio=d4)!
 
-### Projet URL
-This project can be found either on the [SAT Metalab repository](https://gitlab.com/sat-metalab/splash) or on [Gitlab](https://github.com/sat-metalab/splash).
+## Projet URL
+This project can be found on the [SAT Metalab repository](https://gitlab.com/sat-metalab/splash).
 
-### Sponsors
+## Sponsors
 This project is made possible thanks to the [Society for Arts and Technologies](http://www.sat.qc.ca) (also known as SAT).
-Thanks to the Ministère de l'Economie, de la Science et de l'Innovation (MESI).

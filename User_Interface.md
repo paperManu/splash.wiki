@@ -1,13 +1,6 @@
 User interface
---------------
+==============
 
-__[Graphical user interface](#gui)__
-
-__[Calibration](#calibration)__
-
-__[Blender export](#blender_export)__
-
-<a name="gui"></a>
 ## Graphical user interface
 
 The GUI appears in the very first Window created (this means that if you prefer having the GUI in its own window, you can specify the first window as empty, i.e. no link to anything, this can be very handy). Once Splash is launched, the GUI appears by pressing Ctrl + Tab. The Splash Control Panel is divided in tabulations, as follows:
@@ -24,7 +17,6 @@ The GUI appears in the very first Window created (this means that if you prefer 
 
 At the bottom of the GUI you will find performance counters, the logs as well as the current master clock.
 
-<a name="calibration"></a>
 ## Calibration
 
 ### Geometrical calibration
@@ -107,7 +99,6 @@ To activate the blending, and as long as calibration is done correctly, one only
 Vertex blending has some known issues, most of which can be handled by tweaking the blending parameters of the cameras: blendWidth and blendPrecision. To find the best values, activate blending with Ctrl + Alt + 'B', tune the parameters, and check the result.
 
 
-<a name="blender_export"></a>
 ## Blender export
 
 Once Splash is compiled, a Blender addon is packaged, ready for installation. This addon allows to:

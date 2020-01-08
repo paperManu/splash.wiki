@@ -1,12 +1,6 @@
 Technical information
----------------------
+=====================
 
-__[Software architecture](#software_architecture)__
-
-__[Performance profiling](#performance_profiling)__
-
-
-<a name="software_architecture"></a>
 ## Software architecture
 As said earlier, Splash was made very modular to handle situations outside the scope of domes. The most important and useful objects are the following:
 
@@ -90,7 +84,6 @@ splash -i | ./tools/info2md.py
 ```
 
 
-<a name="performance_profiling"></a>
 ## Performance profiling
 
 A header-only profiler has been implemented to measure the time spent in OpenGL operations.
