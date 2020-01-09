@@ -3,6 +3,7 @@
 [![GPLv3 license](https://img.shields.io/badge/License-GPLv3-blue.svg)](http://perso.crans.org/besson/LICENSE.html)
 [![pipeline status](https://gitlab.com/sat-metalab/splash/badges/master/pipeline.svg)](https://gitlab.com/sat-metalab/splash/commits/develop)
 [![coverage report](https://gitlab.com/sat-metalab/splash/badges/develop/coverage.svg)](https://gitlab.com/sat-metalab/splash/commits/develop)
+[![Coverity Scan Build Status](https://img.shields.io/coverity/scan/3544.svg)](https://scan.coverity.com/projects/papermanu-splash)
 
 
 ## Introduction
@@ -28,7 +29,7 @@ Splash can read videos from various sources amoung which video files (most commo
 Don't hesitate to report any issues with the [Gitlab issue tracker](https://gitlab.com/sat-metalab/splash/issues), and share your thoughts and success on IRC, [channel ##splash on Freenode](http://webchat.freenode.net/?randomnick=1&channels=%23%23splash&uio=d4)!
 
 ## Projet URL
-This project can be found on the [SAT Metalab repository](https://gitlab.com/sat-metalab/splash).
+This project can be found either on [its official website](https://sat-metalab.gitlab.io/splash), on the [SAT Metalab repository](https://gitlab.com/sat-metalab/splash) or on [Github](https://github.com/paperManu/splash).
 
 ## Sponsors
 This project is made possible thanks to the [Society for Arts and Technologies](http://www.sat.qc.ca) (also known as SAT).
