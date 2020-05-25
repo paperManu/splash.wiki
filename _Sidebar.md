@@ -8,4 +8,6 @@
 
 [Walkthrough](./Walkthrough)
 
+[Advanced usages](./Advanced_usages)
+
 [Technical information](./Technical_Information)
