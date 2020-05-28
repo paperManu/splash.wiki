@@ -3,11 +3,11 @@ Advanced usages
 
 This section provides information about more advanced usages of Splash, which go beyond a simple installation of a computer connected to a few videoprojectors and reading a video file or an input from a capture card.
 
-[Python scripting](#python-scripting)
-[SMPTE master clock](#smpte-master-clock)
-[GLSL filter shaders](#glsl-filter-shaders)
-[Piping video into Splash](#piping-video-through-v4l2loopback-or-shmdata)
-[Grabbing rendered images out of Splash](#grabbing-rendered-images-out-of-Splash)
+- [Python scripting](#python-scripting)
+- [SMPTE master clock](#smpte-master-clock)
+- [GLSL filter shaders](#glsl-filter-shaders)
+- [Piping video into Splash](#piping-video-through-v4l2loopback-or-shmdata)
+- [Grabbing rendered images out of Splash](#grabbing-rendered-images-out-of-Splash)
 
 
 -----------------------------------------------
