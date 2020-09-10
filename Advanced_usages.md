@@ -113,18 +113,9 @@ jackd -R -d alsa &
 mplayer -ao jack:name=mplayer /tmp/timecode.wav -loop 0
 ```
 
-Lastly, Splash must be set to read the timecode from Jack instead of the default audio input. To do so, the `clockDeviceName` attribute must be added to the `world` configuration. Open the Splash configuration file, and add it to the `world` section:
+Lastly, Splash must be set to read the timecode from Jack instead of the default audio input. To do so, you have to set the `Audio input device` option from the `Main` GUI tabulation, and set it to `mplayer` (which is the name we give to the Jack source in the previous command line).
 
-```json
-{
-  ...
-  "world" : {
-    "clockDeviceName" : "mplayer",
-    "framerate" : 30
-  }
-  ...
-}
-```
+![Set input clock device](./images/set_input_clock_device.jpg)
 
 Splash should now receive the timecode from mplayer. As a command line tool, mplayer can be paused with the space bar, and seeked with the arrow keys. In Splash, the current time code can be seen in the `Timings` panel of the GUI.
 
@@ -132,6 +123,23 @@ To terminate the Jack server, type the following command:
 
 ```bash
 killall jackd
+```
+
+
+-----------------------------------------------
+
+## Set output audio device for videos
+
+Splash has the capability of reading the audio from video files, even though it is usually read from another software/computer and synchronized with Splash through an SMPTE clock (see previous section). This is done individually for each video media, which can give rise to interesting setups using multiple audio output devices.
+
+In the `Medias` GUI tabulation, given that the selected media is of type `video`, there will be an attribute named `audioDeviceOutput` which can be set to the name of any audio output device. As Splash uses [PortAudio](http://portaudio.com/) it can access devices through a lot of API, i.e. PulseAudio or Jack.
+
+![Set audio output device](./images/audio_output_image_ffmpeg.jpg)
+
+For Jack a list of the available devices is available through the following command:
+
+```bash
+jack_lsp
 ```
 
 
